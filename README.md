@@ -38,7 +38,7 @@ docker compose up --build      # http://localhost:8080
 | Variável | Valor |
 |---|---|
 | `SITE_URL` | `https://www.tmx.tec.br` |
-| `UMAMI_WEBSITE_ID` | `5ae60c6a9ac49c21ba5929a3439522f30e0ebe713778944d16bcc5eeede63e40` |
+| `UMAMI_WEBSITE_ID` | `a5266bd1-869e-4855-b77b-1c73387f3ddf` |
 | `UMAMI_SCRIPT_SRC` | `https://umami.tmx.tec.br/script.js` |
 
 4. Domínios: `www.tmx.tec.br` (principal) e `techmaxsolucoes.com.br` (alternativo).

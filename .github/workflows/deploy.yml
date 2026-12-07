@@ -18,7 +18,7 @@ jobs:
     name: Build image and smoke test
     runs-on: ubuntu-latest
     env:
-      UMAMI_ID: 5ae60c6a9ac49c21ba5929a3439522f30e0ebe713778944d16bcc5eeede63e40
+      UMAMI_ID: a5266bd1-869e-4855-b77b-1c73387f3ddf
     steps:
       - uses: actions/checkout@v5
 

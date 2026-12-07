@@ -13,7 +13,7 @@ O `SITE_URL` padrão aqui é `http://localhost:8080`, então canonical e sitemap
 ## Analytics no preview
 
 ```bash
-UMAMI_WEBSITE_ID=5ae60c6a9ac49c21ba5929a3439522f30e0ebe713778944d16bcc5eeede63e40 \
+UMAMI_WEBSITE_ID=a5266bd1-869e-4855-b77b-1c73387f3ddf \
 docker compose up --build
 ```
 
