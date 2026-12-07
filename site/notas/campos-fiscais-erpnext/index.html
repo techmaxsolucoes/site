@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Os campos fiscais que o ERPNext não traz de fábrica — Maxwell Morais</title>
+<meta name="description" content="NCM, CEST, origem, CST e unidade tributável não existem no cadastro padrão. Antes de discutir cálculo, é preciso garantir que o dado exista e esteja preenchido.">
+<link rel="canonical" href="https://www.tmx.tec.br/notas/campos-fiscais-erpnext/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<meta name="umami-website-id" content="__UMAMI_ID__">
+<meta name="umami-src" content="__UMAMI_SRC__">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Os campos fiscais que o ERPNext não traz de fábrica — Maxwell Morais">
+<meta property="og:url" content="https://www.tmx.tec.br/notas/campos-fiscais-erpnext/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Os campos fiscais que o ERPNext não traz de fábrica","description":"NCM, CEST, origem, CST e unidade tributável não existem no cadastro padrão. Antes de discutir cálculo, é preciso garantir que o dado exista e esteja preenchido.","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Person","name":"Maxwell Morais","url":"https://www.tmx.tec.br/"},"publisher":{"@type":"Organization","name":"Techmax Soluções"},"mainEntityOfPage":"https://www.tmx.tec.br/notas/campos-fiscais-erpnext/","inLanguage":"pt-BR"}
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">MM</span>
+      <span class="word">Maxwell Morais<small>Techmax · ERPNext Brasil</small></span>
+    </a>
+    <nav class="nav" style="display:flex" aria-label="Principal">
+      <a href="/#escopo">Escopo</a>
+      <a href="/notas/">Notas</a>
+      <a href="/#operacao">Operação</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <article class="post">
+    <div class="wrap">
+      <div class="post-head">
+        <a class="back" href="/notas/">← Todas as notas</a>
+        <h1>Os campos fiscais que o ERPNext não traz de fábrica</h1>
+        <p class="standfirst">NCM, CEST, origem, CST e unidade tributável não existem no cadastro padrão. Antes de discutir cálculo, é preciso garantir que o dado exista e esteja preenchido.</p>
+        <div class="post-meta"><span>Fiscal brasileiro</span><span>2026-12-07</span></div>
+      </div>
+      <div class="post-body"><p>Quando comecei a localização brasileira, em 2022, a primeira fase do projeto não era calcular imposto: era ter onde guardar a informação. O ERPNext é fiscalmente neutro — ele não nasce com NCM, CEST, origem da mercadoria, CST nem unidade tributável.</p>
+<p>Sem esses campos, qualquer cálculo posterior é adivinhação.</p>
+<h2>O mínimo que precisa existir</h2>
+<table><tr><th>Onde</th><th>O que</th></tr><tr><td>Item</td><td>NCM, CEST, origem, unidade tributável, CST padrão, regime</td></tr><tr><td>Cliente/Fornecedor</td><td>CNPJ/CPF válido, inscrição estadual, indicador de contribuinte, UF</td></tr><tr><td>Empresa</td><td>regime tributário, UF, série de NF-e, certificado</td></tr><tr><td>Documento</td><td>CFOP, natureza da operação, modalidade de frete</td></tr></table>
+<h2>O teste que revela o problema</h2>
+<p>Não é emitir uma nota de teste. É abrir <strong>dez itens do catálogo real</strong> e conferir item a item se cada campo obrigatório está preenchido e coerente com o regime da empresa.</p>
+<p>Na prática, o que aparece: 30% do catálogo sem NCM, itens com NCM de outro produto (copiado), unidade tributável diferente da unidade de estoque, e CEST preenchido onde não se aplica.</p>
+<h2>Por que isso vem antes do cálculo</h2>
+<p>Uma regra de imposto correta aplicada sobre um cadastro errado produz um resultado errado com aparência de correto — o pior tipo de erro fiscal, porque não gera exceção. Ele só aparece na conciliação ou na auditoria.</p>
+<blockquote><p>Localização fiscal não começa no código. Começa no cadastro.</p></blockquote>
+<p>Discussão original: <a href="https://discuss.frappe.io/t/regional-brasileira-brazil-compliance-nfe/89121/1">Regional Brasileira (Brazil Compliance) NF-e</a>. Guia relacionado: <a href="/reforma-tributaria-erpnext/">CBS/IBS no ERPNext</a>.</p></div>
+      <div class="post-cta">
+        <div>
+          <h2>Tem um caso parecido?</h2>
+          <p>Descreva em duas linhas o que está travando. Respondo em um dia útil.</p>
+        </div>
+        <a class="btn" href="https://wa.me/5511947248832?text=Ol%C3%A1%20Maxwell%2C%20li%20a%20nota%20sobre%20campos-fiscais-erpnext%20e%20quero%20falar%20sobre%20o%20meu%20caso." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Maxwell Morais · Techmax Soluções</span>
+    <nav class="footer-links" aria-label="Rodapé">
+      <a href="/">Início</a>
+      <a href="/notas/">Notas</a>
+      <a href="/#contato">Contato</a>
+      <a href="https://wa.me/5511947248832" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página web em ERPNext com Jinja — sem plugin, sem build — Maxwell Morais</title>
+<meta name="description" content="O módulo Website permite HTML com Jinja e um bloco de script Python no servidor. É o suficiente para páginas que puxam dados do ERP sem montar um front separado.">
+<link rel="canonical" href="https://www.tmx.tec.br/notas/website-erpnext-jinja/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<meta name="umami-website-id" content="__UMAMI_ID__">
+<meta name="umami-src" content="__UMAMI_SRC__">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Página web em ERPNext com Jinja — sem plugin, sem build — Maxwell Morais">
+<meta property="og:url" content="https://www.tmx.tec.br/notas/website-erpnext-jinja/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Página web em ERPNext com Jinja — sem plugin, sem build","description":"O módulo Website permite HTML com Jinja e um bloco de script Python no servidor. É o suficiente para páginas que puxam dados do ERP sem montar um front separado.","datePublished":"2026-12-07","dateModified":"2026-12-07","author":{"@type":"Person","name":"Maxwell Morais","url":"https://www.tmx.tec.br/"},"publisher":{"@type":"Organization","name":"Techmax Soluções"},"mainEntityOfPage":"https://www.tmx.tec.br/notas/website-erpnext-jinja/","inLanguage":"pt-BR"}
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">MM</span>
+      <span class="word">Maxwell Morais<small>Techmax · ERPNext Brasil</small></span>
+    </a>
+    <nav class="nav" style="display:flex" aria-label="Principal">
+      <a href="/#escopo">Escopo</a>
+      <a href="/notas/">Notas</a>
+      <a href="/#operacao">Operação</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <article class="post">
+    <div class="wrap">
+      <div class="post-head">
+        <a class="back" href="/notas/">← Todas as notas</a>
+        <h1>Página web em ERPNext com Jinja — sem plugin, sem build</h1>
+        <p class="standfirst">O módulo Website permite HTML com Jinja e um bloco de script Python no servidor. É o suficiente para páginas que puxam dados do ERP sem montar um front separado.</p>
+        <div class="post-meta"><span>ERPNext na prática</span><span>2026-12-07</span></div>
+      </div>
+      <div class="post-body"><p>O site da Techmax é feito assim: uma página do módulo Website, HTML com Jinja, e um bloco de script no servidor que busca os dados. Sem Next.js, sem build, sem mais um serviço para manter.</p>
+<h2>O que o módulo entrega</h2>
+<ul><li><strong>HTML com Jinja</strong>: <code>{{ doc.title }}</code>, <code>{% for item in items %}</code>, condicionais.</li><li><strong>Bloco de Script</strong>: Python executado no servidor, com acesso a <code>frappe.db</code> e aos DocTypes.</li><li><strong>Contexto</strong>: o script devolve um dicionário que vira variável no template.</li></ul>
+<pre style="font-family:Consolas,monospace;font-size:9pt;background:#F1F5F9;padding:8pt;border:0.75pt solid #D8E2EA;"># bloco de script da página
+items = frappe.get_all(&quot;Item Group&quot;, filters={&quot;show_in_website&quot;: 1}, fields=[&quot;name&quot;])
+context.items = items</pre>
+<pre style="font-family:Consolas,monospace;font-size:9pt;background:#F1F5F9;padding:8pt;border:0.75pt solid #D8E2EA;">{% for group in items %}
+  &lt;h2&gt;{{ group.name }}&lt;/h2&gt;
+{% endfor %}</pre>
+<h2>Onde isso não serve</h2>
+<p>Página com interação pesada, estado no cliente ou muitas chamadas em sequência. Jinja renderiza no servidor; para isso existe REST API (<code>/api/resource/...</code> ou <code>/api/method/...</code>) consumida por JavaScript.</p>
+<h2>O cuidado que quase ninguém toma</h2>
+<p>O script roda a cada requisição. <code>frappe.get_all</code> dentro de um loop, ou consulta sem filtro, transforma a página em gargalo silencioso — e ninguém percebe até o cache encher.</p>
+<p>Duas regras: toda consulta tem filtro, e resultado que não muda vai para cache com invalidação no <code>on_update</code> do DocType.</p>
+<blockquote><p>Site institucional dentro do ERP funciona. Desde que a página não vire um relatório sem paginação.</p></blockquote>
+<p>Discussão original: <a href="https://discuss.frappe.io/t/access-webpage-content-using-rest-api/34768">Access webpage content using REST API</a>.</p></div>
+      <div class="post-cta">
+        <div>
+          <h2>Tem um caso parecido?</h2>
+          <p>Descreva em duas linhas o que está travando. Respondo em um dia útil.</p>
+        </div>
+        <a class="btn" href="https://wa.me/5511947248832?text=Ol%C3%A1%20Maxwell%2C%20li%20a%20nota%20sobre%20website-erpnext-jinja%20e%20quero%20falar%20sobre%20o%20meu%20caso." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Maxwell Morais · Techmax Soluções</span>
+    <nav class="footer-links" aria-label="Rodapé">
+      <a href="/">Início</a>
+      <a href="/notas/">Notas</a>
+      <a href="/#contato">Contato</a>
+      <a href="https://wa.me/5511947248832" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/track.js" defer></script>
+</body>
+</html>
