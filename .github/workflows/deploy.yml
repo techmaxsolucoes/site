@@ -20,7 +20,7 @@ jobs:
     env:
       UMAMI_ID: 5ae60c6a9ac49c21ba5929a3439522f30e0ebe713778944d16bcc5eeede63e40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Build
         run: docker build -t site:ci .
@@ -69,5 +69,6 @@ jobs:
             echo "::warning::CAPROVER_WEBHOOK secret is not set — build verified, deploy skipped."
             exit 0
           fi
-          curl -fsS "$WEBHOOK"
+          # CapRover only accepts POST on the build webhook; GET answers 404.
+          curl -fsS -X POST "$WEBHOOK"
           echo "CapRover deploy triggered."
