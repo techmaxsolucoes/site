@@ -2,6 +2,28 @@
 
 Duas peças, propositalmente separadas:
 
+## UI local
+
+```bash
+python automation/ui/server.py     # http://127.0.0.1:8787
+```
+
+Uma tela só, sem build, sem dependência:
+
+| Área | O que faz |
+|---|---|
+| **Coletar feed** | lê o feed pelo navegador logado e roda o radar em sequência |
+| **Lista** | itens ranqueados com tema, score e termos que dispararam |
+| **Manter / Descartar** | registra a decisão (fica salva em `data/state.json`) |
+| **Painel direito** | três rascunhos editáveis, contador de caracteres e checklist ao vivo |
+| **Copiar** | joga o texto no clipboard, pronto para o LinkedIn |
+
+O servidor escuta só em `127.0.0.1`. Nada sai da máquina.
+
+---
+
+Duas peças, propositalmente separadas:
+
 ```
 feed/contatos/grupos ──▶ collect.py ──▶ in/posts.json
                                             │

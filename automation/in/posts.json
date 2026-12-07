@@ -1,48 +1,53 @@
 {
- "collected_at": "2026-12-07T21:34:53.203649+00:00",
- "source": "linkedin-feed",
- "posts": [
-  {
-   "id": "Feed post\n\nDaniel de Souza Bastos\n\n • 1st\n\nProject Manager |",
-   "author": "Feed post · Daniel de Souza Bastos",
-   "text": "Feed post\n\nDaniel de Souza Bastos\n\n • 1st\n\nProject Manager | PMO | Stakeholder and Process Management\n\n3h • \n\nNeste sábado, apresentei meu Trabalho de Conclusão de Curso (TCC) da especialização em Tecnologias e Sistemas de Informação da Universidade Federal do ABC (UFABC).\n\nO trabalho abordou os impactos da Inteligência Artificial Generativa na gestão de projetos de software, analisando as percepções dos profissionais sobre seus benefícios, limitações e influência nas atividades gerenciais.\n\nCom essa apresentação, concluo mais uma etapa da minha formação acadêmica. Agradeço ao meu orientador, professor Mario Gazziro, pelo apoio e pelas contribuições ao longo desse percurso.\n\n#UFABC #GestãoDeProjetos #InteligênciaArtificial\n… more\n\n13 reactions\n13\n\n3 comments\n3 comments\n\nLike\nComment\nRepost\nSend",
-   "url": ""
-  },
-  {
-   "id": "Feed post\n\nDynatrace\n\n \n\n423,976 followers\n\nPromoted\n\nA SCAD",
-   "author": "Feed post · Dynatrace",
-   "text": "Feed post\n\nDynatrace\n\n \n\n423,976 followers\n\nPromoted\n\nA SCADA alarm, a historian trend and an app alert can be one issue. Learn how manufacturers connect the dots faster and limit disruption.\n\nStop Piecing Together Alerts. See the Full Picture.\nStop Piecing Together Alerts. See the Full Picture.\n\ndynatrace.com\n\nDownload\n\n1 reaction\n1\n\nLike\nComment\nRepost\nSend",
-   "url": ""
-  },
-  {
-   "id": "Feed post\n\nFollowed by Xoel López Barata\n\nStan Sadokov\n\n \n •",
-   "author": "Feed post · Followed by Xoel López Barata",
-   "text": "Feed post\n\nFollowed by Xoel López Barata\n\nStan Sadokov\n\n \n • 3rd+\n\nFounder and CEO @NodeMaven \n\nVisit my website\n\n10h • \n\nFollow\n\nThere's a new free font that AI scrapers can't read, and 2 days after launch somebody cracked it in 157 milliseconds lol.\n\nIt's called Sans AI and comes from RMIT University, the ad agency TBWA and the Australian Writers' Guild.\n\nA writer highlights the text, right-clicks, and the Chrome extension swaps every letter for a random code. A font on the page draws each code as the right letter, so people see normal text and a scraper gets nonsense.\n\nDan Petrovic from the SEO agency DEJAN AI cracked it with a script that uses no AI or OCR and just compares the page's font with the fonts inside the extension.\n\nHe also gave a screenshot to Gemini, GPT and Claude, and all three read it word for word. Even the extension's own store page says it can't stop that.\n\nOf course it won't stop scrapers. It does break the cheapest one tho, the scraper that pulls raw HTML.\n\nNow you either write a decoder for every tool like this or render the page in a real browser and OCR it. So if more of them show up, maybe more scraping will have to go through a browser, and scraper devs are afraid of that because browsers are slow and expensive.\n\nIt's not a new trick btw. In 2017 Maoyan, a Chinese movie ticket site, hid its prices behind a font that changed on every visit, and scrapers parsed the font and got them anyway.\n\nWhat's new is that any writer can do it now with a right ",
-   "url": ""
-  },
-  {
-   "id": "Feed post\n\nThais Calvi likes this\n\nNilton Diniz\n\n \n • 2nd\n\nT",
-   "author": "Feed post · Thais Calvi likes this",
-   "text": "Feed post\n\nThais Calvi likes this\n\nNilton Diniz\n\n \n • 2nd\n\nTech Lead | Software Architecture | AI-Assisted Software Engineering & Developer Tooling | .NET, Node.js, React & AWS\n\n19h • \n\nFollow\n\nO SintoniaTV.app está oficialmente no ar — e em versão Beta! 🚀\n\nSabe aquela sensação de ligar a TV e simplesmente assistir a uma boa programação, sem precisar ficar 20 minutos rolando um feed infinito ou sendo empurrado por um algoritmo desenhado para prender a sua atenção?\n\nFoi pensando nisso que nasceu o Sintonia TV.\nPegamos o melhor conteúdo do YouTube e trouxemos para o formato clássico de grade de programação que todo mundo já conhece. Sem algoritmo te prendendo na tela, sem ansiedade de escolha. Aqui, você é servido por uma programação com curadoria.\n\n🔹 O que esperar nesta fase Beta:\n\n Multiplataforma: Já funciona na TV, PC, Tablet e Celular.\n Curadoria real: Existe um filtro rigoroso do que entra na grade.\n Em constante evolução: Ainda temos muito conteúdo e canais novos para adicionar nas próximas semanas.\n\nÉ o resgate da experiência de assistir TV como antigamente, mas com o conteúdo da internet.\nAcesse sintoniatv.app, teste a plataforma e me conta nos comentários o que achou e quais canais não podem faltar na grade! 👇\n\nhttps://sintoniatv.app\n\n#BuildInPublic #ProdutoDigital #Streaming #YouTube #Tech #Inovação #Startup #Lançamento\n… more\n\nThais Calvi and 862 others reacted\nThais Calvi and 862 others\n\n41 comments\n41 comments\n\n•\n\n4 reposts\n4 reposts\n\nLike\nComment\nRepost\nSend",
-   "url": ""
-  },
-  {
-   "id": "Feed post\n\nZil Shah, Diogo Munaro Vieira and 47 other connec",
-   "author": "Feed post · Zil Shah, Diogo Munaro Vieira and 47 other connections follow this page",
-   "text": "Feed post\n\nZil Shah, Diogo Munaro Vieira and 47 other connections follow this page\n\nFigma\n\n \n\n2,148,757 followers\n\nPromoted\n\nPMs estão repensando como os produtos são construídos — e seu papel no processo. Ouça como os líderes da Microsoft, Notion, Linear e outras empresas estão enfrentando o momento atual.\n… more\n\nSaiba como PMs líderes estão moldando a direção de ponta a ponta.\nSaiba como PMs líderes estão moldando a direção de ponta a ponta.\n\n2,268 others have submitted\n\nDownload\n\n312 reactions\n312\n\n6 reposts\n6 reposts\n\nLike\nComment\nRepost\nSend",
-   "url": ""
-  },
-  {
-   "id": "Feed post\n\nThomas Lauronen\n\n \n • 3rd+\n\nData Analytics, Azure",
-   "author": "Feed post · Thomas Lauronen",
-   "text": "Feed post\n\nThomas Lauronen\n\n \n • 3rd+\n\nData Analytics, Azure and Databricks\n\n6h • \n\nFollow\n\nI've been listening to 433.92 MHz in my neighbourhood and in a few hours collected hundreds of tyre pressure readings. Your car almost certainly has a Tyre Pressure Monitoring System (TPMS) as a legal requirement. It's an important safety feature.\n\nMany cars do this with a small radio sensor in each wheel, and those sensors broadcast in the clear.\n\nThese readings can be picked up from tens of metres away by anyone with a 30€ USB dongle and 17 cm of wire.\n\nI've scrambled the IDs, but what you need to know is that they are unique to each wheel and could be used to determine if your vehicle is (or isn't) in a certain area. A recent study demonstrated exactly this: https://lnkd.in/d4TtBQKJ\n\nNo cameras or GPS trackers required.\n\nIt's not just tracking either. Some of these systems do not authenticate the sender, which means spoofed sensor readings can trigger a low-pressure warning, prompting a motorist to pull over (https://lnkd.in/dkktbQTS). That could be a movie script... I'm picturing an opening scene with a truck carrying high-value cargo suddenly reporting a flat tyre on a quiet road at night.\n\nUnfortunately, the EU regulations mandating TPMS did not come with any privacy or data authentication requirements. I think we should do better.\n\nFrom both a privacy and a security standpoint, take some time to understand your TPMS implementation so you can make an informed choice the next time",
-   "url": ""
-  },
-  {
-   "id": "Feed post\n\nAlex Sandro Garzão likes this\n\nAndré Streppel\n\n \n",
-   "author": "Feed post · Alex Sandro Garzão likes this",
-   "text": "Feed post\n\nAlex Sandro Garzão likes this\n\nAndré Streppel\n\n \n • 2nd\n\nGestão / Liderança / Empreendedorismo / Tecnologia / Vagas / Contratação\n\nVisit my website\n\n6h • \n\nFollow\n\nUm dia eu demiti uma funcionária. \nAlguns anos depois ela me procurou para contratar os serviços da minha empresa. \n\nSabe o que eu aprendi com isso? \nNada, pois eu sempre soube que o respeito às pessoas, independente das circunstâncias, é o que prevalece num plano de longo prazo. \n\nUm dia eu não contratei um profissional porque ele era funcionário de um cliente da minha empresa. \nAlguns meses depois, este mesmo profissional estava contratando meus serviços como cliente.\n\nSabe o que eu aprendi com isso? \nNada, pois sempre acreditei que respeitar as relações entre as instituições é o que prevalece num plano de longo prazo. \n\nE suas atitudes são de curto ou longo prazo?\n… more\n\nAlex Sandro Garzão and 87 others reacted\nAlex Sandro Garzão and 87 others\n\n11 comments\n11 comments\n\n•\n\n2 reposts\n2 reposts\n\nLike\nComment\nRepost\nSend",
-   "url": ""
-  }
- ]
+  "collected_at": "sample",
+  "posts": [
+    {
+      "id": "s1",
+      "author": "Controller · Distribuidora",
+      "url": "https://example.invalid/1",
+      "text": "Alguém já conseguiu configurar ICMS-ST no ERPNext? Estou com dificuldade na base de cálculo com MVA ajustada para venda interestadual. O sistema calcula em cima do valor da operação e o contador diz que está errado. SPED já está divergindo no fechamento."
+    },
+    {
+      "id": "s2",
+      "author": "Gerente de TI · Indústria",
+      "url": "https://example.invalid/2",
+      "text": "Estamos presos no upgrade para a v15 há dois ciclos. O medo é a customização do módulo de faturamento quebrar. Alguém já passou por uma migração sem parada de produção? Quanto tempo levou de verdade?"
+    },
+    {
+      "id": "s3",
+      "author": "Consultor Frappe",
+      "url": "https://example.invalid/3",
+      "text": "Dica de performance no Frappe: se a list view demora, provavelmente é falta de índice no campo que você usa em filtro. Antes de aumentar memória do servidor, olhe o EXPLAIN da query."
+    },
+    {
+      "id": "s4",
+      "author": "Analista fiscal",
+      "url": "https://example.invalid/4",
+      "text": "Reforma tributária: alguém já está preparando o ERP para CBS e IBS? A dupla apuração vai quebrar muita coisa. Nossa nota fiscal precisa mudar campos em 2026."
+    },
+    {
+      "id": "s5",
+      "author": "Dev ERPNext",
+      "url": "https://example.invalid/5",
+      "text": "Continuo vendo gente usando frm.add_child('Timesheet') e reclamando que a linha não aparece. O argumento é o fieldname do campo na tabela pai, não o DocType."
+    },
+    {
+      "id": "s6",
+      "author": "RH",
+      "url": "https://example.invalid/6",
+      "text": "Bom dia! Estamos contratando analista de RH para vaga presencial em São Paulo. Interessados enviar currículo."
+    },
+    {
+      "id": "s7",
+      "author": "Diretor de operações",
+      "url": "https://example.invalid/7",
+      "text": "Integração da loja virtual com o ERP falhou no Black Friday. O pedido entrava duas vezes e o estoque ficou negativo. Precisamos de idempotência e monitoramento. Alguém recomenda ferramenta?"
+    },
+    {
+      "id": "s8",
+      "author": "Contador",
+      "url": "https://example.invalid/8",
+      "text": "Dúvida: nota fiscal rejeitada pela SEFAZ com erro 539. É problema do ERP ou do certificado digital? Já tentamos reenviar três vezes."
+    }
+  ]
 }

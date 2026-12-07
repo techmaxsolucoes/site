@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar — Maxwell Morais</title>
+<style>
+  :root{
+    --forest:#163d32; --forest-deep:#0e2b23; --paper:#f2e9d5; --paper-soft:#f8f2e5;
+    --sage:#dde8dc; --ink:#272b28; --muted:#5b665f;
+    --line:rgba(22,61,50,.16); --line-strong:rgba(22,61,50,.34);
+    --display:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    --sans:"Segoe UI",ui-sans-serif,system-ui,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+  button{font:inherit;cursor:pointer}
+  ::selection{background:var(--sage)}
+
+  header{position:sticky;top:0;z-index:5;background:rgba(242,233,213,.96);border-bottom:1px solid var(--line);
+    backdrop-filter:blur(8px)}
+  .bar{display:flex;align-items:center;gap:18px;padding:14px 22px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{width:30px;height:30px;display:grid;place-items:center;background:var(--forest);color:var(--paper);
+    font-family:var(--display);font-size:14px}
+  .brand h1{font-family:var(--display);font-weight:400;font-size:20px;margin:0;letter-spacing:-.01em;color:var(--forest)}
+  .meta{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+  .actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .btn{height:38px;padding:0 16px;border:1px solid var(--line-strong);background:transparent;color:var(--forest);
+    font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .btn:hover{border-color:var(--forest);background:var(--sage)}
+  .btn.primary{background:var(--forest);color:var(--paper);border-color:var(--forest)}
+  .btn.primary:hover{background:var(--forest-deep)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .scroll-input{width:64px;height:38px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);
+    padding:0 8px;font-family:var(--mono);font-size:13px;text-align:center}
+
+  main{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:0;min-height:calc(100vh - 68px)}
+  .list{padding:22px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+  .panel{border-left:1px solid var(--line);background:var(--paper-soft);padding:22px;position:sticky;top:68px;
+    height:calc(100vh - 68px);overflow:auto}
+
+  .item{border:1px solid var(--line);background:#fff;padding:16px 18px;display:grid;gap:10px;cursor:pointer;
+    transition:border-color .15s, box-shadow .15s}
+  .item:hover{border-color:var(--line-strong)}
+  .item.active{border-color:var(--forest);box-shadow:0 6px 18px rgba(22,61,50,.08)}
+  .item.dropped{opacity:.45}
+  .item.kept{border-left:3px solid var(--forest)}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .badge{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--forest);
+    background:var(--sage);padding:5px 8px}
+  .score{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .snippet{font-size:14.5px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
+    overflow:hidden}
+  .who{font-size:12px;color:var(--muted)}
+  .terms{display:flex;gap:6px;flex-wrap:wrap}
+  .term{font:11px/1 var(--mono);color:var(--muted);border:1px solid var(--line);padding:4px 6px}
+  .item-actions{display:flex;gap:8px;margin-top:2px}
+  .mini{height:30px;padding:0 12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    border:1px solid var(--line-strong);background:transparent;color:var(--forest)}
+  .mini:hover{background:var(--sage)}
+  .mini.ghost{color:var(--muted)}
+
+  .empty{padding:40px 8px;color:var(--muted);text-align:center;font-size:14px}
+  h2{font-family:var(--display);font-weight:400;font-size:22px;margin:0 0 4px;color:var(--forest);letter-spacing:-.01em}
+  .sub{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+
+  .draft{border:1px solid var(--line);background:#fff;padding:14px;margin-bottom:14px}
+  .draft-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .draft-head b{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--forest)}
+  .draft-head .count{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted)}
+  textarea{width:100%;min-height:170px;resize:vertical;border:1px solid var(--line);background:var(--paper-soft);
+    color:var(--ink);padding:12px;font-family:var(--sans);font-size:14px;line-height:1.55}
+  textarea:focus{outline:2px solid var(--forest);outline-offset:2px}
+  .issues{font-size:12px;color:#8a4b1f;margin-top:6px}
+  .ok{color:var(--forest)}
+
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--forest);color:var(--paper);
+    padding:10px 16px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:0;pointer-events:none;
+    transition:opacity .2s}
+  .toast.show{opacity:1}
+  @media (max-width:980px){
+    main{grid-template-columns:1fr}
+    .panel{position:static;height:auto;border-left:0;border-top:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><span class="mark">MM</span><h1>Radar</h1></div>
+    <span class="meta" id="meta">carregando…</span>
+    <div class="actions">
+      <input class="scroll-input" id="scrolls" type="number" min="1" max="20" value="4" aria-label="scrolls">
+      <button class="btn primary" id="collect">Coletar feed</button>
+      <button class="btn" id="rerun">Re-ranquear</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="list" id="list" aria-live="polite"></section>
+  <aside class="panel" id="panel">
+    <h2 id="panelTitle">Rascunhos</h2>
+    <p class="sub" id="panelSub">Escolha um item à esquerda.</p>
+    <div id="drafts"></div>
+  </aside>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const S = { items: [], decisions: {}, drafts: {}, selected: null, meta: {} };
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => (s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const json = await res.json();
+  if (!res.ok || json.ok === false) throw new Error(json.error || ('HTTP ' + res.status));
+  return json;
+}
+
+function renderMeta() {
+  const m = S.meta || {};
+  $('meta').textContent = m.ranAt
+    ? `backend ${m.backend} · ${m.posts} posts · ${m.ranAt}`
+    : 'sem execução ainda';
+}
+
+function renderList() {
+  const list = $('list');
+  if (!S.items.length) {
+    list.innerHTML = '<div class="empty">Nenhum item acima do corte.<br>Clique em <b>Coletar feed</b> para buscar novos.</div>';
+    return;
+  }
+  list.innerHTML = S.items.map((it) => {
+    const d = S.decisions[it.id];
+    const cls = ['item'];
+    if (d === 'drop') cls.push('dropped');
+    if (d === 'keep') cls.push('kept');
+    if (S.selected === it.id) cls.push('active');
+    return `<article class="${cls.join(' ')}" data-id="${esc(it.id)}">
+      <div class="row">
+        <span class="badge">${esc(it.themeLabel)}</span>
+        <span class="score">score ${it.score}</span>
+      </div>
+      <div class="snippet">${esc(it.text.slice(0, 320))}</div>
+      <div class="row"><span class="who">${esc(it.author)}</span></div>
+      <div class="terms">${(it.matched || []).slice(0, 6).map((t) => `<span class="term">${esc(t)}</span>`).join('')}</div>
+      <div class="item-actions">
+        <button class="mini" data-act="gen">Gerar 3 rascunhos</button>
+        <button class="mini ghost" data-act="keep">Manter</button>
+        <button class="mini ghost" data-act="drop">Descartar</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+async function select(id) {
+  S.selected = id;
+  renderList();
+  const it = S.items.find((i) => i.id === id);
+  if (!it) return;
+  $('panelTitle').textContent = it.themeLabel;
+  $('panelSub').textContent = `${it.author} · destino ${it.link}`;
+  renderDrafts(S.drafts[id] || []);
+  if (!S.drafts[id]) await generate(id);
+}
+
+async function generate(id) {
+  try {
+    const r = await api('/api/generate', { id });
+    S.drafts[id] = r.drafts;
+    renderDrafts(r.drafts);
+    toast('rascunhos gerados');
+  } catch (e) { toast(e.message); }
+}
+
+function renderDrafts(drafts) {
+  const box = $('drafts');
+  if (!drafts.length) { box.innerHTML = '<div class="empty">Sem rascunhos ainda.</div>'; return; }
+  box.innerHTML = drafts.map((d) => `
+    <div class="draft" data-variant="${esc(d.variant)}">
+      <div class="draft-head">
+        <b>${esc(d.variant)}</b>
+        <span class="count" data-count>${d.text.length} chars</span>
+      </div>
+      <textarea spellcheck="true">${esc(d.text)}</textarea>
+      <div class="issues ${d.issues.length ? '' : 'ok'}" data-issues>${d.issues.length ? esc(d.issues.join('; ')) : 'checklist ok'}</div>
+      <div class="item-actions"><button class="mini" data-act="copy">Copiar</button></div>
+    </div>`).join('');
+}
+
+async function saveDraft(variant, text) {
+  const id = S.selected;
+  if (!id) return;
+  const r = await api('/api/draft', { id, variant, text });
+  S.drafts[id] = r.drafts;
+  const card = document.querySelector(`.draft[data-variant="${CSS.escape(variant)}"]`);
+  const d = r.drafts.find((x) => x.variant === variant);
+  if (card && d) {
+    card.querySelector('[data-count]').textContent = d.text.length + ' chars';
+    const box = card.querySelector('[data-issues]');
+    box.textContent = d.issues.length ? d.issues.join('; ') : 'checklist ok';
+    box.className = 'issues ' + (d.issues.length ? '' : 'ok');
+  }
+}
+
+$('list').addEventListener('click', (e) => {
+  const card = e.target.closest('.item');
+  if (!card) return;
+  const id = card.dataset.id;
+  const act = e.target.closest('[data-act]');
+  if (act) {
+    e.stopPropagation();
+    const a = act.dataset.act;
+    if (a === 'gen') { select(id); return; }
+    if (a === 'keep' || a === 'drop') {
+      S.decisions[id] = a;
+      renderList();
+      api('/api/decide', { id, decision: a }).catch(() => {});
+      toast(a === 'keep' ? 'mantido' : 'descartado');
+      return;
+    }
+  }
+  select(id);
+});
+
+$('drafts').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-act="copy"]');
+  if (!btn) return;
+  const ta = btn.closest('.draft').querySelector('textarea');
+  navigator.clipboard.writeText(ta.value).then(() => toast('copiado')).catch(() => toast('copie manualmente'));
+});
+
+$('drafts').addEventListener('input', (e) => {
+  if (e.target.tagName !== 'TEXTAREA') return;
+  const card = e.target.closest('.draft');
+  const variant = card.dataset.variant;
+  card.querySelector('[data-count]').textContent = e.target.value.length + ' chars';
+  clearTimeout(card._t);
+  card._t = setTimeout(() => saveDraft(variant, e.target.value).catch(() => {}), 700);
+});
+
+$('collect').addEventListener('click', async () => {
+  const btn = $('collect');
+  btn.disabled = true; btn.textContent = 'Coletando…';
+  try {
+    const r = await api('/api/collect', { scrolls: Number($('scrolls').value) || 4 });
+    S.items = r.items; S.meta = r.meta; S.drafts = {};
+    renderMeta(); renderList();
+    toast(`${r.collected} posts · ${r.items.length} itens`);
+  } catch (e) { toast(e.message); }
+  btn.disabled = false; btn.textContent = 'Coletar feed';
+});
+
+$('rerun').addEventListener('click', async () => {
+  try {
+    const r = await api('/api/radar', {});
+    S.items = r.items; S.meta = r.meta;
+    renderMeta(); renderList();
+    toast(`${r.items.length} itens`);
+  } catch (e) { toast(e.message); }
+});
+
+(async function init() {
+  try {
+    const st = await api('/api/state');
+    S.items = st.items || []; S.decisions = st.decisions || {};
+    S.drafts = st.drafts || {}; S.meta = st.meta || {};
+    renderMeta(); renderList();
+  } catch (e) {
+    $('meta').textContent = 'servidor não respondeu';
+  }
+})();
+</script>
+</body>
+</html>
