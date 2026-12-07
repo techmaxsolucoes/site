@@ -50,7 +50,8 @@ jobs:
           curl -fsS http://127.0.0.1:8080/sitemap.xml | grep -q "https://www.tmx.tec.br"
 
           echo "— assets"
-          curl -fsSI http://127.0.0.1:8080/assets/styles.css | grep -iq "max-age=2592000"
+          curl -fsSI http://127.0.0.1:8080/assets/styles.css | grep -iq "max-age=604800"
+          curl -fsS http://127.0.0.1:8080/ | grep -q "styles.css?v="
 
           echo "— 404"
           code=$(curl -s -o /tmp/404.html -w '%{http_code}' http://127.0.0.1:8080/pagina-inexistente)
