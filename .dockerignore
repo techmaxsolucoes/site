@@ -1,0 +1,13 @@
+.git
+.github
+docs
+docker
+deliverables
+tools
+work
+.li-profile
+node_modules
+__pycache__
+*.md
+!README.md
+*.log

@@ -1,0 +1,12 @@
+# working artifacts — not part of the site
+deliverables/
+tools/
+work/
+.li-profile/
+docker/.env
+__pycache__/
+*.pyc
+*.log
+
+.tmp/
+

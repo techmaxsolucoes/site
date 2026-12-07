@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBS/IBS no ERPNext: o que muda no modelo de dados do ERP</title>
+<meta name="description" content="A reforma exige dois regimes em paralelo, crédito sobre insumos e split payment. O que muda no modelo de dados do ERPNext e o que fazer agora.">
+<link rel="canonical" href="https://www.tmx.tec.br/reforma-tributaria-erpnext/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CBS/IBS no ERPNext: o que muda no modelo de dados do ERP">
+<meta property="og:url" content="https://www.tmx.tec.br/reforma-tributaria-erpnext/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "CBS/IBS no ERPNext: o que muda no modelo de dados do ERP",
+  "description": "Dois regimes em paralelo, crédito amplo e split payment: o que a reforma tributária exige do modelo de dados do ERPNext.",
+  "author": { "@type": "Person", "name": "Maxwell Morais", "url": "https://www.tmx.tec.br/" },
+  "publisher": { "@type": "Organization", "name": "Techmax Soluções" },
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "mainEntityOfPage": "https://www.tmx.tec.br/reforma-tributaria-erpnext/",
+  "inLanguage": "pt-BR"
+}
+</script>
+<meta name="umami-website-id" content="__UMAMI_ID__">
+<meta name="umami-src" content="__UMAMI_SRC__">
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <span class="mark" aria-hidden="true">MM</span>
+      <span class="word">Maxwell Morais<small>Techmax · ERPNext Brasil</small></span>
+    </a>
+    <nav class="nav" style="display:flex" aria-label="Principal">
+      <a href="../#escopo">Escopo</a>
+      <a href="../#operacao">Operação</a>
+      <a href="../#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <article class="post">
+    <div class="wrap">
+      <div class="post-head">
+        <a class="back" href="../">← Voltar ao site</a>
+        <h1>CBS/IBS no ERPNext: o que muda no modelo de dados</h1>
+        <p class="standfirst">
+          A reforma não troca uma alíquota por outra. Ela obriga o ERP a calcular dois regimes em paralelo,
+          controlar crédito sobre insumos e separar o imposto do pagamento. Isso é modelagem de dados, não configuração.
+        </p>
+        <div class="post-meta">
+          <span>Maxwell Morais</span>
+          <span>Dezembro de 2026</span>
+          <span>7 min de leitura</span>
+        </div>
+      </div>
+
+      <div class="post-body">
+        <p>
+          A transição começou em 2026 e se estende até 2033: por alguns anos, a empresa convive com o regime antigo
+          (ICMS, ISS, PIS, COFINS) e com o novo (CBS e IBS) sobre a mesma operação. Para o time fiscal, é um período de
+          dupla apuração. Para o ERP, é um período de dupla escrituração — e a maioria dos ERPs foi modelada para uma.
+        </p>
+
+        <h2>O que realmente muda no modelo</h2>
+        <h3>1. Dois cálculos, um documento</h3>
+        <p>
+          Durante a transição, a mesma nota precisa carregar a tributação antiga e a nova. Se o seu ERPNext grava
+          imposto em um campo por tipo de tributo — e ele grava —, você precisa de um eixo a mais: o regime. Sem isso, os
+          dois cálculos se sobrescrevem e o relatório de apuração vira planilha.
+        </p>
+
+        <h3>2. Crédito deixa de ser exceção</h3>
+        <p>
+          No modelo não cumulativo, o crédito sobre insumos é a regra, não o caso especial. Isso muda o que precisa ser
+          rastreado: origem do item, finalidade da compra, vínculo entre insumo e produto. O ERPNext controla estoque
+          e custo, mas não nasce sabendo qual compra gera crédito — e essa decisão precisa estar no dado, não na
+          memória do analista.
+        </p>
+
+        <h3>3. Split payment muda o contas a receber</h3>
+        <p>
+          Na prática, parte do valor da venda é recolhida no momento da liquidação. Isso afeta conciliação bancária,
+          baixa de título e fluxo de caixa. Um ERP que assume “valor da nota = valor recebido” passa a mostrar
+          divergência em toda venda.
+        </p>
+
+        <h3>4. Obrigação acessória nova</h3>
+        <p>
+          A escrituração muda de forma junto com o imposto. Se o seu processo de fechamento depende de exportar um
+          layout e tratar no Excel, esse é o momento de mover a regra para dentro do sistema — porque agora são dois
+          conjuntos de regras rodando juntos.
+        </p>
+
+        <blockquote>
+          Quem trata a reforma como “ajustar alíquota” vai descobrir em 2027 que o problema era o modelo de dados.
+        </blockquote>
+
+        <h2>Por que o ERPNext exige cuidado extra</h2>
+        <p>
+          A camada fiscal brasileira do ERPNext é uma localização: código mantido à parte do núcleo. Ela foi escrita
+          para o regime atual, com campos e regras específicos de ICMS/IPI/PIS/COFINS. Colocar CBS/IBS em cima disso
+          sem mexer na modelagem significa empilhar regra sobre regra — e cada upgrade do produto vira um risco.
+        </p>
+        <p>
+          O caminho mais seguro é isolar o cálculo em um módulo com fronteira clara: entrada (operação, item, regime,
+          destinatário), regra (por regime e por cenário) e saída (tributos por documento). Assim, quando a alíquota
+          mudar — e ela vai mudar todo ano até 2033 — muda-se a regra, não o código espalhado.
+        </p>
+
+        <h2>O que fazer agora, nesta ordem</h2>
+        <ol>
+          <li><strong>Inventariar.</strong> Liste todas as regras fiscais em uso hoje: por item, por documento, por script. Se ninguém sabe listar, esse é o primeiro problema.</li>
+          <li><strong>Verificar o dado.</strong> NCM, origem, unidade tributável e regime preenchidos em 100% do catálogo ativo? Sem isso, nenhum cálculo novo funciona.</li>
+          <li><strong>Modelar o eixo de regime.</strong> Um campo que diz sob qual regime a operação foi calculada — e que sobrevive ao upgrade.</li>
+          <li><strong>Testar em paralelo.</strong> Rode os dois cálculos sobre as mesmas notas reais e compare com a apuração do contador. Divergência aqui é o único sinal que importa.</li>
+          <li><strong>Documentar a fronteira.</strong> O que é regra de negócio, o que é código de localização e o que é configuração. É isso que permite trocar de versão sem reescrever o fiscal.</li>
+        </ol>
+
+        <div class="post-cta">
+          <div>
+            <h2>Quer saber onde o seu ERPNext vai quebrar na reforma?</h2>
+            <p>O diagnóstico mapeia regra por regra o que precisa mudar — e o que pode esperar.</p>
+          </div>
+          <a class="btn" href="https://wa.me/5511947248832?text=Ol%C3%A1%20Maxwell%2C%20li%20o%20guia%20de%20CBS%2FIBS%20e%20quero%20avaliar%20meu%20ERPNext." data-track="guide-cbs" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+
+        <div class="faq">
+          <h2>Perguntas frequentes</h2>
+          <details>
+            <summary>O ERPNext já tem CBS/IBS?</summary>
+            <p>Não há localização brasileira mantida com CBS/IBS no ERPNext. O que existe são implementações parciais, feitas sob medida, e o núcleo do produto segue neutro do ponto de vista fiscal.</p>
+          </details>
+          <details>
+            <summary>Preciso trocar de ERP por causa da reforma?</summary>
+            <p>Não necessariamente. A decisão depende de quanto da regra fiscal está dentro do sistema e de quanto está em planilha. Se a maior parte já vive em planilha, o problema é anterior à reforma.</p>
+          </details>
+          <details>
+            <summary>Quando começar?</summary>
+            <p>A transição já está em curso e vai até 2033, com mudanças de alíquota a cada ano. Começar pelo inventário de regras e pelo dado do catálogo custa pouco e reduz o retrabalho de todas as etapas seguintes.</p>
+          </details>
+        </div>
+
+        <div class="related">
+          <h2>Continue por aqui</h2>
+          <div class="links">
+            <a href="../erpnext-nf-e/">
+              <span class="meta">Guia · fiscal</span>
+              <h3>NF-e no ERPNext: o que quebra e como testar antes do go-live</h3>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="../consultor-erpnext/">
+              <span class="meta">Guia · contratação</span>
+              <h3>Consultor ERPNext: quando contratar, o que pedir e quanto custa</h3>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Maxwell Morais · Techmax Soluções</span>
+    <nav class="footer-links" aria-label="Rodapé">
+      <a href="../">Início</a>
+      <a href="../#contato">Contato</a>
+      <a href="https://wa.me/5511947248832" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/track.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NF-e no ERPNext: o que quebra e como testar antes do go-live</title>
+<meta name="description" content="Os cinco pontos onde a NF-e falha no ERPNext — NCM, regras de imposto, CFOP, XML de compra e rejeição — e um roteiro de testes antes do go-live.">
+<link rel="canonical" href="https://www.tmx.tec.br/erpnext-nf-e/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NF-e no ERPNext: o que quebra e como testar antes do go-live">
+<meta property="og:url" content="https://www.tmx.tec.br/erpnext-nf-e/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "NF-e no ERPNext: o que quebra e como testar antes do go-live",
+  "description": "Os cinco pontos onde a emissão de NF-e falha no ERPNext e um roteiro de testes antes de subir.",
+  "author": { "@type": "Person", "name": "Maxwell Morais", "url": "https://www.tmx.tec.br/" },
+  "publisher": { "@type": "Organization", "name": "Techmax Soluções" },
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "mainEntityOfPage": "https://www.tmx.tec.br/erpnext-nf-e/",
+  "inLanguage": "pt-BR"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.tmx.tec.br/" },
+    { "@type": "ListItem", "position": 2, "name": "NF-e no ERPNext", "item": "https://www.tmx.tec.br/erpnext-nf-e/" }
+  ]
+}
+</script>
+<meta name="umami-website-id" content="__UMAMI_ID__">
+<meta name="umami-src" content="__UMAMI_SRC__">
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <span class="mark" aria-hidden="true">MM</span>
+      <span class="word">Maxwell Morais<small>Techmax · ERPNext Brasil</small></span>
+    </a>
+    <nav class="nav" style="display:flex" aria-label="Principal">
+      <a href="../#escopo">Escopo</a>
+      <a href="../#operacao">Operação</a>
+      <a href="../#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <article class="post">
+    <div class="wrap">
+      <div class="post-head">
+        <a class="back" href="../">← Voltar ao site</a>
+        <h1>NF-e no ERPNext: o que quebra e como testar antes do go-live</h1>
+        <p class="standfirst">
+          A nota fiscal é o primeiro lugar onde uma implantação de ERPNext é julgada — pelo cliente, pelo contador
+          e pela SEFAZ. E é o último lugar onde alguém testou de verdade.
+        </p>
+        <div class="post-meta">
+          <span>Maxwell Morais</span>
+          <span>Dezembro de 2026</span>
+          <span>8 min de leitura</span>
+        </div>
+      </div>
+
+      <div class="post-body">
+        <p>
+          No ERPNext, a emissão de NF-e não é um recurso nativo: é uma localização. Isso significa que ela depende de
+          código, campos e regras que alguém precisou escrever — e que não vêm instalados por padrão. Quando a
+          implantação é feita por uma equipe sem experiência fiscal, o que costuma acontecer é uma demonstração com
+          nota de teste funcionando e uma operação real parando na primeira venda interestadual.
+        </p>
+        <p>Estes são os cinco pontos onde a falha aparece primeiro.</p>
+
+        <h2>1. O cadastro de item sem campos fiscais</h2>
+        <p>
+          NCM, CEST, unidade tributável, origem da mercadoria, CST e alíquotas por regime. Se o cadastro de Item não
+          tem esses campos — ou tem, mas ninguém preencheu — a nota é rejeitada na validação ou sai com tributação
+          errada, o que é pior, porque não gera erro imediato.
+        </p>
+        <p>
+          O teste que revela isso não é emitir uma nota: é abrir dez itens do catálogo real e conferir se cada campo
+          obrigatório está preenchido e coerente com o regime da empresa.
+        </p>
+
+        <h2>2. Regra de imposto por item, não por documento</h2>
+        <p>
+          É aqui que a maioria dos projetos quebra. A regra fiscal não é “ICMS 18%”: é uma fórmula que depende de
+          origem e destino, regime do cliente, tipo de produto, benefício fiscal e, em alguns casos, do valor da
+          operação. No Brasil, alíquota vezes base não é o suficiente.
+        </p>
+        <p>
+          Quando a regra é escrita na “Tax Rule” do documento, ela funciona para o caso que o consultor imaginou e
+          falha no segundo. A regra precisa estar no item — e precisa ser testada com dados reais de venda, não com
+          um item de demonstração.
+        </p>
+
+        <h2>3. CFOP escolhido no escuro</h2>
+        <p>
+          Venda interna, interestadual, para consumidor final, para contribuinte, devolução, bonificação, remessa para
+          conserto, importação. Cada operação tem um CFOP, e o ERPNext não adivinha qual é o seu. Se a escolha fica
+          manual e sem validação, o erro aparece meses depois na escrituração — quando corrigir custa retificação.
+        </p>
+
+        <h2>4. A compra que chega por XML</h2>
+        <p>
+          Importar o XML do fornecedor para gerar a nota de entrada é onde o estoque e o fiscal se desencontram:
+          unidade de medida diferente, item que não existe no cadastro, frete e impostos rateados de forma distinta da
+          nota de origem.
+        </p>
+        <p>
+          Sem um fluxo de importação testado com três fornecedores reais, a contabilidade fecha o mês com divergência
+          de estoque e o fiscal com divergência de crédito.
+        </p>
+
+        <h2>5. Rejeição sem tratamento</h2>
+        <p>
+          A SEFAZ rejeita por centenas de motivos — do cadastro do destinatário à contingência. O que define a
+          qualidade da implantação não é nunca receber rejeição: é o que o sistema faz quando ela chega. A mensagem
+          fica visível para quem opera? Existe reprocessamento? A nota fica travada em “rascunho” ou entra em
+          contingência sozinha?
+        </p>
+
+        <blockquote>
+          Um teste que não inclui uma rejeição de propósito não testou a nota fiscal. Testou o caminho feliz.
+        </blockquote>
+
+        <h2>Roteiro mínimo de testes antes do go-live</h2>
+        <p>Doze cenários cobrem a maior parte do risco real:</p>
+        <ul>
+          <li>Venda interna para consumidor final</li>
+          <li>Venda interna para contribuinte</li>
+          <li>Venda interestadual para contribuinte</li>
+          <li>Venda interestadual para consumidor final (DIFAL)</li>
+          <li>Devolução de venda</li>
+          <li>Bonificação, brinde ou amostra</li>
+          <li>Serviço com retenção de ISS</li>
+          <li>Produto com substituição tributária</li>
+          <li>Importação e entrada por XML</li>
+          <li>Nota com desconto e frete</li>
+          <li>Rejeição simulada e reprocessamento</li>
+          <li>Cancelamento dentro do prazo</li>
+        </ul>
+        <p>
+          Cada cenário precisa de um resultado esperado escrito antes da execução — valor de imposto, CFOP, CST e
+          total. Sem isso, “passou” significa apenas que o sistema não deu erro.
+        </p>
+
+        <h2>O que perguntar a quem está implantando</h2>
+        <p>
+          Três perguntas separam uma equipe preparada de uma equipe otimista: qual é a regra de imposto para venda
+          interestadual a consumidor final no seu estado; como o sistema trata rejeição 539; e quem valida o cálculo
+          antes do go-live. Se a resposta for “o contador vê depois”, o risco é seu.
+        </p>
+
+        <div class="post-cta">
+          <div>
+            <h2>Tem uma NF-e rejeitando ou um go-live marcado?</h2>
+            <p>Mando o roteiro completo de testes e o que eu olharia primeiro no seu caso.</p>
+          </div>
+          <a class="btn" href="https://wa.me/5511947248832?text=Ol%C3%A1%20Maxwell%2C%20li%20o%20guia%20de%20NF-e%20e%20quero%20falar%20sobre%20o%20meu%20caso." data-track="guide-nfe" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+
+        <div class="faq">
+          <h2>Perguntas frequentes</h2>
+          <details>
+            <summary>O ERPNext já vem com NF-e pronta?</summary>
+            <p>Não. A emissão de NF-e depende de uma localização brasileira — código, campos fiscais e regras de imposto que precisam ser instalados e configurados. O núcleo do ERPNext é fiscalmente neutro.</p>
+          </details>
+          <details>
+            <summary>Dá para emitir NF-e em homologação antes de produção?</summary>
+            <p>Sim, e é obrigatório. Homologação valida o XML contra a SEFAZ sem valor fiscal. Mas ela não substitui os testes de regra de imposto: a SEFAZ valida estrutura, não a sua alíquota.</p>
+          </details>
+          <details>
+            <summary>Quanto tempo leva para colocar a NF-e em produção?</summary>
+            <p>Depende do que já existe. Um ajuste em uma implantação madura leva dias; uma localização do zero, com campos, regras, XML de compra e SPED, leva semanas. O que define o prazo é o número de cenários fiscais da operação, não a quantidade de código.</p>
+          </details>
+        </div>
+
+        <div class="related">
+          <h2>Continue por aqui</h2>
+          <div class="links">
+            <a href="../reforma-tributaria-erpnext/">
+              <span class="meta">Guia · reforma</span>
+              <h3>CBS/IBS no ERPNext: o que muda no modelo de dados</h3>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="../consultor-erpnext/">
+              <span class="meta">Guia · contratação</span>
+              <h3>Consultor ERPNext: quando contratar, o que pedir e quanto custa</h3>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Maxwell Morais · Techmax Soluções</span>
+    <nav class="footer-links" aria-label="Rodapé">
+      <a href="../">Início</a>
+      <a href="../#contato">Contato</a>
+      <a href="https://wa.me/5511947248832" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/track.js" defer></script>
+</body>
+</html>

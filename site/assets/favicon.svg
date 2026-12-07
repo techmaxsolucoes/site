@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Maxwell Morais">
+  <rect width="64" height="64" fill="#163D32"/>
+  <path d="M14 44V20h6l8 12 8-12h6v24h-6V30l-8 11-8-11v14z" fill="#F2E9D5"/>
+  <circle cx="50" cy="42" r="3" fill="#DDE8DC"/>
+</svg>
