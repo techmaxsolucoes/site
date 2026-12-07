@@ -1,0 +1,53 @@
+{
+  "collected_at": "sample",
+  "posts": [
+    {
+      "id": "s1",
+      "author": "Controller · Distribuidora",
+      "url": "https://example.invalid/1",
+      "text": "Alguém já conseguiu configurar ICMS-ST no ERPNext? Estou com dificuldade na base de cálculo com MVA ajustada para venda interestadual. O sistema calcula em cima do valor da operação e o contador diz que está errado. SPED já está divergindo no fechamento."
+    },
+    {
+      "id": "s2",
+      "author": "Gerente de TI · Indústria",
+      "url": "https://example.invalid/2",
+      "text": "Estamos presos no upgrade para a v15 há dois ciclos. O medo é a customização do módulo de faturamento quebrar. Alguém já passou por uma migração sem parada de produção? Quanto tempo levou de verdade?"
+    },
+    {
+      "id": "s3",
+      "author": "Consultor Frappe",
+      "url": "https://example.invalid/3",
+      "text": "Dica de performance no Frappe: se a list view demora, provavelmente é falta de índice no campo que você usa em filtro. Antes de aumentar memória do servidor, olhe o EXPLAIN da query."
+    },
+    {
+      "id": "s4",
+      "author": "Analista fiscal",
+      "url": "https://example.invalid/4",
+      "text": "Reforma tributária: alguém já está preparando o ERP para CBS e IBS? A dupla apuração vai quebrar muita coisa. Nossa nota fiscal precisa mudar campos em 2026."
+    },
+    {
+      "id": "s5",
+      "author": "Dev ERPNext",
+      "url": "https://example.invalid/5",
+      "text": "Continuo vendo gente usando frm.add_child('Timesheet') e reclamando que a linha não aparece. O argumento é o fieldname do campo na tabela pai, não o DocType."
+    },
+    {
+      "id": "s6",
+      "author": "RH",
+      "url": "https://example.invalid/6",
+      "text": "Bom dia! Estamos contratando analista de RH para vaga presencial em São Paulo. Interessados enviar currículo."
+    },
+    {
+      "id": "s7",
+      "author": "Diretor de operações",
+      "url": "https://example.invalid/7",
+      "text": "Integração da loja virtual com o ERP falhou no Black Friday. O pedido entrava duas vezes e o estoque ficou negativo. Precisamos de idempotência e monitoramento. Alguém recomenda ferramenta?"
+    },
+    {
+      "id": "s8",
+      "author": "Contador",
+      "url": "https://example.invalid/8",
+      "text": "Dúvida: nota fiscal rejeitada pela SEFAZ com erro 539. É problema do ERP ou do certificado digital? Já tentamos reenviar três vezes."
+    }
+  ]
+}

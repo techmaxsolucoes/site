@@ -1,0 +1,27 @@
+{
+  "fiscal": {
+    "label": "Fiscal brasileiro",
+    "keywords": ["nf-e", "nfe", "nota fiscal", "icms", "ipi", "pis", "cofins", "sped", "ncm", "cbs", "ibs", "reforma tributária", "difal", "substituição tributária", "sefaz", "escrituração"],
+    "link": "/notas/icms-st-erpnext/"
+  },
+  "upgrade": {
+    "label": "Upgrade e migração",
+    "keywords": ["upgrade", "migração", "v13", "v14", "v15", "v16", "patch", "bench update", "breaking change"],
+    "link": "/consultor-erpnext/"
+  },
+  "performance": {
+    "label": "Performance",
+    "keywords": ["lento", "lentidão", "slow", "timeout", "performance", "índice", "index", "query", "gargalo"],
+    "link": "/consultor-erpnext/"
+  },
+  "integracao": {
+    "label": "Integrações",
+    "keywords": ["api", "integração", "webhook", "whatsapp", "n8n", "rest", "xml", "erp externo"],
+    "link": "/notas/website-erpnext-jinja/"
+  },
+  "frappe-dev": {
+    "label": "Frappe / desenvolvimento",
+    "keywords": ["doctype", "script", "hook", "child table", "jinja", "python", "client script", "server script"],
+    "link": "/notas/child-table-script/"
+  }
+}
