@@ -20,6 +20,20 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 THEMES = json.loads((HERE / "themes.json").read_text(encoding="utf-8"))
 
+
+def load_config() -> dict:
+    path = HERE / "config.json"
+    base = {"top": 12, "min_score": 0.25, "min_terms": 2, "scrolls": 4}
+    if path.exists():
+        try:
+            base.update(json.loads(path.read_text(encoding="utf-8")))
+        except Exception:
+            pass
+    return base
+
+
+CONFIG = load_config()
+
 # ---------------------------------------------------------------- NLP backend
 try:  # pragma: no cover - depende do ambiente
     from nltk.corpus import stopwords as _nltk_stop
@@ -113,7 +127,10 @@ def load_posts(path: Path) -> list[dict]:
     return data
 
 
-def run(posts: list[dict], top: int = 12) -> list[Hit]:
+def run(posts: list[dict], top: int | None = None) -> list[Hit]:
+    top = top or int(CONFIG.get("top") or 12)
+    min_score = float(CONFIG.get("min_score") or 0.25)
+    min_terms = int(CONFIG.get("min_terms") or 2)
     corpus = [tokens(p.get("text", "")) for p in posts]
     idf = build_idf(corpus)
 
@@ -130,11 +147,11 @@ def run(posts: list[dict], top: int = 12) -> list[Hit]:
                 matched = [k for k in theme["keywords"] if re.search(r"(?<![a-z])" + re.escape(k) + r"(?![a-z])", norm)]
                 best_theme, best_score, best_matched = name, score, matched
         # exige pelo menos dois termos do tema: um só quase sempre é falso positivo
-        if not best_theme or len(best_matched) < 2:
+        if not best_theme or len(best_matched) < min_terms:
             continue
         # normaliza por tamanho para não premiar só posts longos
         score = best_score / math.sqrt(len(toks))
-        if score < 0.25:
+        if score < min_score:
             continue
         hits.append(
             Hit(
