@@ -37,6 +37,10 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:type" content="article">
 <meta property="og:title" content="{title}">
 <meta property="og:url" content="{canonical}">
+<meta property="og:image" content="https://techmaxsolucoes.com.br/assets/img/og-default.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 {schema}
 </head>
 <body>
