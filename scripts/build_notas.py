@@ -31,7 +31,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/styles.css?v=20261208a">
+<link rel="stylesheet" href="/assets/styles.css?v=20261209a">
 <meta name="umami-website-id" content="__UMAMI_ID__">
 <meta name="umami-src" content="__UMAMI_SRC__">
 <meta property="og:type" content="article">
@@ -68,7 +68,7 @@ FOOT = """<footer class="site-footer">
     </nav>
   </div>
 </footer>
-<script src="/assets/track.js?v=20261208a" defer></script>
+<script src="/assets/track.js?v=20261209a" defer></script>
 </body>
 </html>
 """
