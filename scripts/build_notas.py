@@ -189,6 +189,8 @@ def sitemap(notes):
         ("/consultor-erpnext/", "0.8"),
         ("/notas/", "0.8"),
         ("/recursos/checklist-nfe-go-live/", "0.7"),
+        ("/spedir/", "0.9"),
+        ("/spedir/xml-nfe/", "0.8"),
     ] + [(f"/notas/{n['slug']}/", "0.6") for n in notes]
     items = "".join(
         f"  <url><loc>{BASE_URL}{p}</loc><lastmod>2026-12-07</lastmod>"

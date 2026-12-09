@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O XML da NF-e não é um formulário — e por isso quebra</title>
+<meta name="description" content="Por que gerar XML de NF-e é mapeamento condicional, não preenchimento de formulário: campos por CST/CSOSN, validação em camadas, versões de layout e casos de borda.">
+<link rel="canonical" href="https://techmaxsolucoes.com.br/spedir/xml-nfe/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css?v=20261208a">
+<meta name="umami-website-id" content="__UMAMI_ID__">
+<meta name="umami-src" content="__UMAMI_SRC__">
+<meta property="og:type" content="article">
+<meta property="og:title" content="O XML da NF-e não é um formulário">
+<meta property="og:url" content="https://techmaxsolucoes.com.br/spedir/xml-nfe/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "O XML da NF-e não é um formulário",
+  "description": "Mapeamento condicional de campos por CST/CSOSN, validação em camadas e casos de borda na geração do XML da NF-e.",
+  "author": { "@type": "Person", "name": "Maxwell Morais", "url": "https://techmaxsolucoes.com.br/" },
+  "publisher": { "@type": "Organization", "name": "Techmax Soluções" },
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "mainEntityOfPage": "https://techmaxsolucoes.com.br/spedir/xml-nfe/",
+  "inLanguage": "pt-BR"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">MM</span>
+      <span class="word">Maxwell Morais<small>Techmax · ERPNext Brasil</small></span>
+    </a>
+    <nav class="nav" style="display:flex" aria-label="Principal">
+      <a href="/#escopo">Escopo</a>
+      <a href="/spedir/">SPEDIR</a>
+      <a href="/notas/">Notas</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <article class="post">
+    <div class="wrap">
+      <div class="post-head">
+        <a class="back" href="/spedir/">← SPEDIR</a>
+        <h1>O XML da NF-e não é um formulário.</h1>
+        <p class="standfirst">
+          É um grafo de regras condicionais. O conjunto de campos muda conforme o CST, o regime, a UF e a
+          operação — e cada combinação é uma validação diferente na SEFAZ.
+        </p>
+        <div class="post-meta"><span>Arquitetura</span><span>9 min de leitura</span></div>
+      </div>
+
+      <div class="post-body">
+        <p>
+          Quem olha o layout da NF-e pela primeira vez vê uma lista de campos e conclui que o trabalho é
+          preencher. É a conclusão errada, e ela explica a maioria dos projetos fiscais que travam: o
+          desenvolvedor escreve um template fixo, funciona para a nota de teste, e quebra na primeira venda
+          com CST diferente.
+        </p>
+
+        <h2>O que muda com o CST</h2>
+        <p>
+          O CST não é um rótulo: é um seletor de esquema. Cada grupo ativa ou desativa blocos inteiros.
+        </p>
+        <table>
+          <thead><tr><th>CST</th><th>O que passa a existir no XML</th></tr></thead>
+          <tbody>
+            <tr><td>00</td><td>base de cálculo, alíquota, valor do ICMS</td></tr>
+            <tr><td>10</td><td>além do próprio: MVA, base da ST, valor da ST, valor retido</td></tr>
+            <tr><td>20</td><td>alíquota e percentual de redução da base</td></tr>
+            <tr><td>30</td><td>isenção/não incidência <em>com</em> ST — os dois blocos juntos</td></tr>
+            <tr><td>40 / 41 / 50</td><td>sem base nem alíquota; valores zerados por regra</td></tr>
+            <tr><td>51</td><td>diferimento: base e percentual diferido</td></tr>
+            <tr><td>60</td><td>ICMS cobrado antes por ST; sem cálculo próprio</td></tr>
+            <tr><td>70</td><td>redução de base <em>e</em> substituição tributária</td></tr>
+            <tr><td>90</td><td>outros — o campo que quebra a validação se mal usado</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Some a isso o CSOSN do Simples Nacional (101, 102, 201, 202, 203, 500, 900) e o regime muda o
+          conjunto de campos uma segunda vez. Um template fixo cobre, na melhor das hipóteses, dois desses
+          cenários.
+        </p>
+
+        <h2>Do modelo de domínio ao XML</h2>
+        <p>
+          A abordagem que funciona é inverter a ordem: o XML é <em>gerado</em> a partir de um modelo de domínio
+          já calculado, não montado campo a campo. O pipeline tem cinco etapas.
+        </p>
+        <ol>
+          <li><strong>Modelo</strong> — item, quantidades, valores, CST/CSOSN, regime, operação.</li>
+          <li><strong>Cálculo</strong> — o motor tributário devolve base, alíquota e valores por tributo.</li>
+          <li><strong>Mapeamento</strong> — o conjunto de nós é escolhido pelo CST/CSOSN, não pelo template.</li>
+          <li><strong>Validação</strong> — estrutura, regra de negócio e totais antes de assinar.</li>
+          <li><strong>Assinatura e transmissão</strong> — só depois que as anteriores passam.</li>
+        </ol>
+
+<pre><code># conceitual: o mapeamento é uma função do cenário, não uma lista fixa
+cenario = (cst, regime, tipo_operacao, uf_destino)
+nos = MAPA[cenario]          # quais campos existem
+xml  = {no: valor[no] for no in nos if valor.get(no) is not None}
+</code></pre>
+
+        <h2>Validação em três camadas</h2>
+        <p>
+          A SEFAZ valida estrutura, não intenção. Ela aceita um XML bem formado com imposto errado. Por isso a
+          validação precisa acontecer antes:
+        </p>
+        <ul>
+          <li><strong>Estrutura</strong> — esquema XSD, obrigatórios por CST, tipos e decimais.</li>
+          <li><strong>Negócio</strong> — totais batem com a soma dos itens; CST coerente com regime; CFOP coerente com a operação.</li>
+          <li><strong>SEFAZ</strong> — assinatura, certificado, regras da UF. É a última, nunca a primeira.</li>
+        </ul>
+
+        <h2>Os casos de borda que derrubam projeto</h2>
+        <p>
+          <strong>Versão de layout.</strong> Conviver com 4.00 e versões antigas ao mesmo tempo exige mapeamento
+          versionado, não um segundo template. <strong>Campos desconhecidos.</strong> Um XML de fornecedor com
+          extensão própria não pode derrubar a importação: o parser precisa ignorar com registro, não falhar.
+          <strong>Totais herdados.</strong> Frete e desconto rateados no item mudam o total; recalcular no fim,
+          sem reconciliar com a soma dos itens, gera rejeição silenciosa.
+        </p>
+
+        <blockquote>
+          O XML que a SEFAZ aceita não é necessariamente o XML correto. A diferença aparece na escrituração.
+        </blockquote>
+
+        <div class="post-cta">
+          <div>
+            <h2>Sua geração de XML aguenta o próximo CST?</h2>
+            <p>O diagnóstico mostra quais cenários o seu mapeamento cobre hoje — e quais quebram no go-live.</p>
+          </div>
+          <a class="btn" href="https://wa.me/5511947248832?text=Ol%C3%A1%20Maxwell%2C%20li%20o%20artigo%20sobre%20XML%20da%20NF-e%20e%20quero%20avaliar%20a%20minha%20gera%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+
+        <p class="note-line">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2h7l3 3v9H3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 8h4M6 11h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span>Contexto: <a href="/spedir/">por que o SPEDIR parte da NF-e</a>. Para o dia a dia: <a href="/erpnext-nf-e/">o que quebra na NF-e do ERPNext</a>.</span>
+        </p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Maxwell Morais · Techmax Soluções</span>
+    <nav class="footer-links" aria-label="Rodapé">
+      <a href="/">Início</a>
+      <a href="/spedir/">SPEDIR</a>
+      <a href="/notas/">Notas</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/track.js?v=20261208a" defer></script>
+</body>
+</html>
