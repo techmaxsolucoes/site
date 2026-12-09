@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://www.tmx.tec.br/en/">
 <link rel="alternate" hreflang="x-default" href="https://www.tmx.tec.br/">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/styles.css?v=20261209b">
+<link rel="stylesheet" href="assets/styles.css?v=20261210b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Consultor ERPNext · NF-e, SPED e reforma tributária">
 <meta property="og:description" content="O fiscal não é um módulo do ERP. É a operação. Escopo fechado, teste e documentação.">
@@ -242,6 +242,38 @@
         <p>Faturamento, folha, estoque e nota fiscal no mesmo banco de dados. Onde um erro não é um ticket.</p>
       </div>
 
+      <div class="carousel" id="nfeCarousel" aria-roledescription="carrossel" aria-label="Telas da nota fiscal no ERPNext">
+        <div class="carousel-track">
+          <figure class="carousel-slide">
+            <img src="/assets/img/spedir/nota-dados-basicos.jpg" alt="Cabeçalho da nota fiscal: série, número, natureza da operação e datas" width="1200" height="899" loading="lazy" decoding="async">
+            <figcaption><b>Identificação.</b> Série, número, natureza da operação e datas — o cabeçalho que amarra o documento à operação.</figcaption>
+          </figure>
+          <figure class="carousel-slide">
+            <img src="/assets/img/spedir/nota-itens-totais.jpg" alt="Itens da nota fiscal com totais tributários calculados" width="1200" height="674" loading="lazy" decoding="async">
+            <figcaption><b>Itens e totais.</b> O cálculo por item consolida nos totais — é aqui que a divergência aparece antes de transmitir.</figcaption>
+          </figure>
+          <figure class="carousel-slide">
+            <img src="/assets/img/spedir/nota-entrega.jpg" alt="Bloco de entrega e transporte da nota, com transportadora e modalidade de frete" width="1200" height="1126" loading="lazy" decoding="async">
+            <figcaption><b>Transporte.</b> Modalidade do frete e transportadora — dados que alteram a base do ICMS, não só a logística.</figcaption>
+          </figure>
+          <figure class="carousel-slide">
+            <img src="/assets/img/spedir/nota-faturamento.jpg" alt="Bloco de faturamento da nota com duplicatas e vencimentos" width="1200" height="295" loading="lazy" decoding="async">
+            <figcaption><b>Cobrança.</b> Duplicatas e vencimentos, reconciliados com o total da nota.</figcaption>
+          </figure>
+          <figure class="carousel-slide">
+            <img src="/assets/img/spedir/nota-importacao.jpg" alt="Bloco de importação da nota com DI e adições" width="1200" height="406" loading="lazy" decoding="async">
+            <figcaption><b>Importação.</b> DI e adições — a base que quase nunca é o valor da mercadoria sozinho.</figcaption>
+          </figure>
+          <figure class="carousel-slide">
+            <img src="/assets/img/spedir/nota-info.jpg" alt="Bloco de informações adicionais e ao fisco da nota" width="1200" height="1294" loading="lazy" decoding="async">
+            <figcaption><b>Informações ao fisco.</b> Texto livre com regra própria — e motivo frequente de rejeição.</figcaption>
+          </figure>
+        </div>
+        <button class="carousel-btn carousel-prev" type="button" aria-label="Imagem anterior">←</button>
+        <button class="carousel-btn carousel-next" type="button" aria-label="Próxima imagem">→</button>
+        <div class="carousel-dots" role="tablist" aria-label="Escolher imagem"></div>
+      </div>
+
       <div class="work">
         <article class="case">
           <div class="metric">10 mil<em>documentos / dia</em></div>
@@ -434,7 +466,8 @@
   </div>
 </footer>
 
-<script src="assets/app.js?v=20261209b" defer></script>
-<script src="assets/track.js?v=20261209b" defer></script>
+<script src="assets/app.js?v=20261210b" defer></script>
+<script src="assets/track.js?v=20261210b" defer></script>
+<script src="assets/carousel.js?v=20261210b" defer></script>
 </body>
 </html>
