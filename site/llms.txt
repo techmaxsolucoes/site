@@ -1,0 +1,34 @@
+# Maxwell Morais — Techmax Soluções
+
+> Consultor sênior de ERPNext com foco na camada fiscal brasileira: NF-e, SPED, ICMS/IPI/PIS/COFINS e CBS/IBS.
+> 13 anos no ecossistema Frappe, moderador do fórum oficial, consultor certificado ERPNext V15.
+
+## O que ele faz
+
+- **Diagnóstico de prontidão fiscal** — 10 horas, relatório de 10 a 14 páginas com mapa de impacto da reforma (CBS/IBS).
+- **Sprint de localização fiscal** — 24 horas, camada fiscal implementada ou corrigida de ponta a ponta.
+- **Conformidade mensal** — atualização tributária e monitoramento de NF-e e SPED.
+- **Capacidade sênior para parceiros Frappe** — US$ 70–100/h.
+
+## Páginas principais
+
+- [Home](https://techmaxsolucoes.com.br/): escopo, método e contato.
+- [Guia de NF-e no ERPNext](https://techmaxsolucoes.com.br/erpnext-nf-e/): o que quebra na emissão e os 12 testes antes do go-live.
+- [Reforma tributária no ERPNext](https://techmaxsolucoes.com.br/reforma-tributaria-erpnext/): impacto de CBS/IBS no modelo fiscal.
+- [SPEDIR](https://techmaxsolucoes.com.br/spedir/): projeto aberto que trata a NF-e como fonte da verdade da localização brasileira.
+- [Motor tributário](https://techmaxsolucoes.com.br/spedir/motor-tributario/): regras em DMN, cálculo por tributo e auditoria da decisão.
+- [O XML da NF-e](https://techmaxsolucoes.com.br/spedir/xml-nfe/): por que geração de XML é mapeamento condicional, não formulário.
+- [Case studies](https://techmaxsolucoes.com.br/en/case-studies/): telecom, setor público, logística, farmacêutico e ciências da vida em produção.
+- [Notas técnicas](https://techmaxsolucoes.com.br/notas/): ERPNext, fiscal e Frappe, uma por problema.
+
+## Fatos verificáveis
+
+- Primeira implantação de ERPNext no Brasil, em 2011.
+- Sistema em produção contínua em operadora de telecom desde 2014 (10 mil documentos por dia).
+- Migração de 40 mil usuários ativos do Microsoft Dynamics NAV para ERPNext.
+- Motor tributário open source em Python: ICMS, ICMS-ST, IPI, PIS/COFINS, FCP, DIFAL, IBPT, ISS e CBS/IBS.
+
+## Contato
+
+- WhatsApp: +55 11 94724-8832
+- Site: https://techmaxsolucoes.com.br
