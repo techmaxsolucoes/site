@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor tributário: regra declarada, decisão auditável</title>
+<meta name="description" content="Como o motor tributário do SPEDIR separa cálculo, regra e auditoria: 17 tributos, regras DMN, valores em Decimal e trilha de decisão para cada cálculo.">
+<link rel="canonical" href="https://techmaxsolucoes.com.br/spedir/motor-tributario/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css?v=20261209a">
+<meta name="umami-website-id" content="__UMAMI_ID__">
+<meta name="umami-src" content="__UMAMI_SRC__">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Motor tributário: regra declarada, decisão auditável">
+<meta property="og:url" content="https://techmaxsolucoes.com.br/spedir/motor-tributario/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Motor tributário: regra declarada, decisão auditável",
+  "description": "Arquitetura do motor tributário do SPEDIR: calculadoras por tributo, regras DMN e auditoria de execução.",
+  "author": { "@type": "Person", "name": "Maxwell Morais", "url": "https://techmaxsolucoes.com.br/" },
+  "publisher": { "@type": "Organization", "name": "Techmax Soluções" },
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "mainEntityOfPage": "https://techmaxsolucoes.com.br/spedir/motor-tributario/",
+  "inLanguage": "pt-BR"
+}
+</script>
+<style>
+  .pipe{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);margin:28px 0;font-size:12.5px}
+  .pipe div{flex:1 1 0;padding:14px 12px;text-align:center;border-right:1px solid var(--line);min-width:130px}
+  .pipe div:last-child{border-right:0}
+  .pipe b{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--forest);margin-bottom:4px}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">MM</span>
+      <span class="word">Maxwell Morais<small>Techmax · ERPNext Brasil</small></span>
+    </a>
+    <nav class="nav" style="display:flex" aria-label="Principal">
+      <a href="/#escopo">Escopo</a>
+      <a href="/spedir/">SPEDIR</a>
+      <a href="/notas/">Notas</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <article class="post">
+    <div class="wrap">
+      <div class="post-head">
+        <a class="back" href="/spedir/">← SPEDIR</a>
+        <h1>Regra declarada, decisão auditável.</h1>
+        <p class="standfirst">
+          Um motor tributário não é um conjunto de fórmulas: é a separação entre <em>o que calcular</em>,
+          <em>qual regra se aplica</em> e <em>por que essa regra foi escolhida</em>.
+        </p>
+        <div class="post-meta"><span>Arquitetura</span><span>Código aberto</span></div>
+      </div>
+
+      <div class="post-body">
+        <p>
+          A maior parte dos ERPs calcula imposto dentro do fluxo de faturamento: uma função longa, com
+          condicionais, que devolve o valor. Funciona até a regra mudar. Aí ninguém sabe onde mexer, e o teste
+          que garantiria a mudança não existe.
+        </p>
+
+        <div class="pipe" role="img" aria-label="Pipeline do motor: modelo, regra, cálculo, auditoria, resultado">
+          <div><b>1</b>Tributável<br>dados do item</div>
+          <div><b>2</b>Regra<br>DMN decide o cenário</div>
+          <div><b>3</b>Cálculo<br>por tributo</div>
+          <div><b>4</b>Auditoria<br>trilha da decisão</div>
+          <div><b>5</b>Resultado<br>base + valor + %</div>
+        </div>
+
+        <h2>Três camadas, três responsabilidades</h2>
+        <ul>
+          <li><strong>Modelo</strong> — <code>Tributavel</code> guarda valores, quantidades, CST/CSOSN, regime e tipo de operação. Dinheiro em <code>Decimal</code>, nunca em ponto flutuante.</li>
+          <li><strong>Regra</strong> — tabelas de decisão em formato DMN dizem qual cenário se aplica. Mudar a regra é mudar dado, não código.</li>
+          <li><strong>Cálculo</strong> — uma calculadora por tributo (ICMS, ST, IPI, PIS, COFINS, FCP, DIFAL, IBPT, ISS, CBS/IBS).</li>
+        </ul>
+
+<pre><code>from motor_tributario_py.facade import FacadeCalculadoraTributacao
+from motor_tributario_py.models import Tributavel
+
+t = Tributavel(valor_produto="100.00", quantidade_produto="2",
+               cst="00", crt="RegimeNormal", tipo_operacao="OperacaoInterna")
+
+resultado = FacadeCalculadoraTributacao(t).calcula_tributacao()
+print(resultado)   # base, alíquota e valor por tributo
+</code></pre>
+
+        <h2>Por que a auditoria muda tudo</h2>
+        <p>
+          <code>debug_execution</code> devolve a decisão, não só o número: qual regra foi consultada, quais
+          entradas pesaram e onde a regra parou. É o que permite responder “por que deu 18%” sem abrir o
+          código — para o contador, para o cliente e para o teste automatizado.
+        </p>
+        <p>
+          Com a trilha, o teste não compara apenas o valor final: compara o caminho. Uma regra mal alterada
+          falha no teste antes de falhar na nota.
+        </p>
+
+        <h2>O que muda na prática</h2>
+        <ul>
+          <li><strong>Reforma tributária</strong> — CBS/IBS entram como calculadoras novas, sem tocar nas existentes.</li>
+          <li><strong>Regra por UF</strong> — MVA, alíquotas e reduções vivem em dados versionados.</li>
+          <li><strong>Rejeição em produção</strong> — a trilha mostra o cenário que gerou o valor rejeitado.</li>
+        </ul>
+
+        <p>
+          O motor é aberto, com testes de referência que comparam resultados com casos conhecidos. Não é
+          abstração: é o que permite dizer “esta regra está coberta por teste” em vez de “deve funcionar”.
+        </p>
+
+        <div class="post-cta">
+          <div>
+            <h2>A regra fiscal do seu ERP está em código ou em dado?</h2>
+            <p>Se a resposta for código, cada mudança de legislação vira projeto. O diagnóstico mostra o custo disso.</p>
+          </div>
+          <a class="btn" href="https://wa.me/5511947248832?text=Ol%C3%A1%20Maxwell%2C%20vi%20o%20motor%20tribut%C3%A1rio%20do%20SPEDIR%20e%20quero%20avaliar%20a%20arquitetura%20do%20meu%20sistema." target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+
+        <p class="note-line">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2h7l3 3v9H3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 8h4M6 11h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span>Código: <a href="https://github.com/techmaxsolucoes/motor_tributario_py" rel="noopener" target="_blank">motor_tributario_py</a> · contexto: <a href="/spedir/">por que a NF-e é a fonte da verdade</a>.</span>
+        </p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Maxwell Morais · Techmax Soluções</span>
+    <nav class="footer-links" aria-label="Rodapé">
+      <a href="/">Início</a>
+      <a href="/spedir/">SPEDIR</a>
+      <a href="/notas/">Notas</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/track.js?v=20261209a" defer></script>
+</body>
+</html>

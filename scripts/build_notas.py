@@ -192,6 +192,10 @@ def sitemap(notes):
         ("/spedir/", "0.9"),
         ("/spedir/xml-nfe/", "0.8"),
         ("/spedir/produto/", "0.7"),
+        ("/spedir/entidades/", "0.7"),
+        ("/spedir/produtos/", "0.7"),
+        ("/spedir/nota-fiscal/", "0.7"),
+        ("/spedir/motor-tributario/", "0.8"),
     ] + [(f"/notas/{n['slug']}/", "0.6") for n in notes]
     items = "".join(
         f"  <url><loc>{BASE_URL}{p}</loc><lastmod>2026-12-07</lastmod>"
