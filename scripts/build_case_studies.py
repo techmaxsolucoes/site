@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "en" / "case-studies"
-V = "20261209a"
+V = "20261209b"
 BASE = "https://techmaxsolucoes.com.br"
 
 NAV = """    <nav class="nav" style="display:flex" aria-label="Main">
