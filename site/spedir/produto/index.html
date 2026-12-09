@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As telas do SPEDIR — o fiscal que o ERPNext padrão não mostra</title>
+<meta name="description" content="Telas do SPEDIR: emitente, destinatário, produto com ICMS, ICMS-ST e IPI, e a nota fiscal com totais. Onde cada dimensão tributária vive no sistema.">
+<link rel="canonical" href="https://techmaxsolucoes.com.br/spedir/produto/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css?v=20261208a">
+<meta name="umami-website-id" content="__UMAMI_ID__">
+<meta name="umami-src" content="__UMAMI_SRC__">
+<meta property="og:type" content="article">
+<meta property="og:title" content="As telas do SPEDIR">
+<meta property="og:url" content="https://techmaxsolucoes.com.br/spedir/produto/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "As telas do SPEDIR",
+  "description": "Telas do produto: entidades, produto com dimensões tributárias e nota fiscal com totais.",
+  "author": { "@type": "Person", "name": "Maxwell Morais", "url": "https://techmaxsolucoes.com.br/" },
+  "publisher": { "@type": "Organization", "name": "Techmax Soluções" },
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "mainEntityOfPage": "https://techmaxsolucoes.com.br/spedir/produto/",
+  "inLanguage": "pt-BR"
+}
+</script>
+<style>
+  figure.shot{margin:34px 0;border:1px solid var(--line);background:#fff;padding:10px}
+  figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+  figure.shot figcaption{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.5}
+  figure.shot figcaption b{color:var(--ink);font-weight:600}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .pair figure.shot{margin:0}
+  @media(max-width:760px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true">MM</span>
+      <span class="word">Maxwell Morais<small>Techmax · ERPNext Brasil</small></span>
+    </a>
+    <nav class="nav" style="display:flex" aria-label="Principal">
+      <a href="/#escopo">Escopo</a>
+      <a href="/spedir/">SPEDIR</a>
+      <a href="/notas/">Notas</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <article class="post">
+    <div class="wrap">
+      <div class="post-head">
+        <a class="back" href="/spedir/">← SPEDIR</a>
+        <h1>As telas: onde cada dimensão tributária vive.</h1>
+        <p class="standfirst">
+          O formulário padrão do ERPNext mostra um campo de imposto. O SPEDIR mostra a dimensão inteira —
+          entidade, produto, operação — porque é ali que a regra precisa existir antes do cálculo.
+        </p>
+        <div class="post-meta"><span>Produto</span><span>9 telas</span></div>
+      </div>
+
+      <div class="post-body">
+        <p>
+          Uma tela fiscal não é um formulário mais longo. É a diferença entre “alíquota de ICMS” e “tudo o que
+          muda o ICMS”. As telas abaixo são do módulo fiscal do SPEDIR, ainda em desenvolvimento.
+        </p>
+
+        <h2>Entidades</h2>
+        <div class="pair">
+          <figure class="shot">
+            <img src="/assets/img/spedir/emitente.jpg" alt="Tela de cadastro do emitente no SPEDIR, com identificação, endereço e dados fiscais" width="1200" height="979" loading="lazy" decoding="async">
+            <figcaption><b>Emitente.</b> Onde ficam CNPJ, inscrição estadual, regime e endereço fiscal — a base de toda a escrituração.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/assets/img/spedir/destinatario.jpg" alt="Tela de cadastro do destinatário, com inscrição estadual e indicador de contribuinte" width="1200" height="848" loading="lazy" decoding="async">
+            <figcaption><b>Destinatário.</b> Inscrição estadual e indicador de contribuinte definem ICMS, DIFAL e CFOP da operação.</figcaption>
+          </figure>
+        </div>
+
+        <h2>Produto: cinco tributos no mesmo cadastro</h2>
+        <figure class="shot">
+          <img src="/assets/img/spedir/produto-dados-gerais.jpg" alt="Aba de dados gerais do produto com NCM, CEST, unidade e classificação fiscal" width="1200" height="412" loading="lazy" decoding="async">
+          <figcaption><b>Dados gerais.</b> NCM, CEST e unidade tributável — os campos que decidem se a nota sai certa.</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <img src="/assets/img/spedir/produto-icms.jpg" alt="Aba de ICMS do produto com CST, alíquota, redução de base e demais campos" width="1200" height="1671" loading="lazy" decoding="async">
+          <figcaption><b>ICMS.</b> CST, alíquota, redução de base e as variações que o cálculo precisa conhecer antes de rodar.</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <img src="/assets/img/spedir/produto-icms-interestadual.jpg" alt="Bloco de ICMS interestadual com alíquotas por unidade federativa de destino" width="1200" height="344" loading="lazy" decoding="async">
+          <figcaption><b>ICMS interestadual.</b> A alíquota não é uma só: muda com a UF de destino, e o cadastro precisa refletir isso.</figcaption>
+        </figure>
+
+        <div class="pair">
+          <figure class="shot">
+            <img src="/assets/img/spedir/produto-icms-st.jpg" alt="Bloco de substituição tributária com MVA, base de cálculo ST e redução" width="1200" height="1240" loading="lazy" decoding="async">
+            <figcaption><b>ICMS-ST.</b> MVA, base presumida e valor retido — a dimensão que não cabe em uma alíquota.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="/assets/img/spedir/produto-ipi.jpg" alt="Bloco de IPI com CST, alíquota e enquadramento do produto" width="1200" height="623" loading="lazy" decoding="async">
+            <figcaption><b>IPI.</b> CST próprio, alíquota e enquadramento — e o efeito dele na base do ICMS-ST.</figcaption>
+          </figure>
+        </div>
+
+        <h2>Nota fiscal</h2>
+        <figure class="shot">
+          <img src="/assets/img/spedir/nota-dados-basicos.jpg" alt="Cabeçalho da nota fiscal com série, número, natureza da operação e datas" width="1200" height="899" loading="lazy" decoding="async">
+          <figcaption><b>Dados básicos.</b> Série, número, natureza da operação e datas — o cabeçalho que amarra o documento à operação.</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <img src="/assets/img/spedir/nota-itens-totais.jpg" alt="Itens da nota fiscal com totais tributários calculados" width="1200" height="674" loading="lazy" decoding="async">
+          <figcaption><b>Itens e totais.</b> O cálculo por item consolida nos totais — e é aqui que a divergência aparece antes de transmitir.</figcaption>
+        </figure>
+
+        <p>
+          As telas não são o argumento. O argumento é o que elas revelam: cada campo existe porque uma regra
+          depende dele. Quando o sistema não tem onde guardar o dado, a regra vira planilha — e a planilha vira
+          retrabalho no fechamento.
+        </p>
+
+        <div class="post-cta">
+          <div>
+            <h2>Quer ver onde o seu cadastro perde informação?</h2>
+            <p>O diagnóstico compara o que a sua operação exige com o que o sistema consegue representar hoje.</p>
+          </div>
+          <a class="btn" href="https://wa.me/5511947248832?text=Ol%C3%A1%20Maxwell%2C%20vi%20as%20telas%20do%20SPEDIR%20e%20quero%20avaliar%20o%20meu%20cadastro%20fiscal." target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+
+        <p class="note-line">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2h7l3 3v9H3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 8h4M6 11h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span>Contexto do projeto: <a href="/spedir/">por que o SPEDIR parte da NF-e</a>. A parte técnica: <a href="/spedir/xml-nfe/">o XML não é um formulário</a>.</span>
+        </p>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Maxwell Morais · Techmax Soluções</span>
+    <nav class="footer-links" aria-label="Rodapé">
+      <a href="/">Início</a>
+      <a href="/spedir/">SPEDIR</a>
+      <a href="/notas/">Notas</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/track.js?v=20261208a" defer></script>
+</body>
+</html>
