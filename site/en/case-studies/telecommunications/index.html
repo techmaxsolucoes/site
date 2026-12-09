@@ -3,17 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One event, two hundred and fifty systems. — Techmax</title>
-<meta name="description" content="Telecom operations on ERPNext: 10,000 daily transactions, 250 integrated services, SAP replaced without downtime.">
+<title>Replacing SAP without stopping the billing — Telecom case study</title>
+<meta name="description" content="A Central American telecom operator replaced SAP with ERPNext while 250 connected services kept running: 10,000 documents a day, no planned downtime, ten years in production.">
 <link rel="canonical" href="https://techmaxsolucoes.com.br/en/case-studies/telecommunications/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css?v=20261209a">
 <meta name="umami-website-id" content="__UMAMI_ID__">
 <meta name="umami-src" content="__UMAMI_SRC__">
 <meta property="og:type" content="article">
-<meta property="og:title" content="One event, two hundred and fifty systems.">
+<meta property="og:title" content="Replacing SAP without stopping the billing">
 <meta property="og:url" content="https://techmaxsolucoes.com.br/en/case-studies/telecommunications/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"One event, two hundred and fifty systems.","description":"Telecom operations on ERPNext: 10,000 daily transactions, 250 integrated services, SAP replaced without downtime.","author":{"@type":"Person","name":"Maxwell Morais","url":"https://techmaxsolucoes.com.br/"},"publisher":{"@type":"Organization","name":"Techmax Soluções"},"mainEntityOfPage":"https://techmaxsolucoes.com.br/en/case-studies/telecommunications/","inLanguage":"en"}</script>
+<meta property="og:image" content="https://techmaxsolucoes.com.br/assets/img/cases/telecom-hero.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CaseStudy","headline":"Replacing SAP without stopping the billing","description":"Telecom operator replaced SAP with ERPNext: 250 services, 10,000 documents a day, no planned downtime.","author":{"@type":"Person","name":"Maxwell Morais","url":"https://techmaxsolucoes.com.br/"},"publisher":{"@type":"Organization","name":"Techmax Soluções"},"mainEntityOfPage":"https://techmaxsolucoes.com.br/en/case-studies/telecommunications/","inLanguage":"en"}
+</script>
+<style>
+  .cs-hero{margin:30px 0 0;border:1px solid var(--line);background:#fff;padding:10px}
+  .cs-hero img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover}
+  .cs-hero figcaption{margin-top:9px;font-size:11.5px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-top:0;background:var(--paper-soft)}
+  .stats div{padding:18px 20px;border-right:1px solid var(--line)}
+  .stats div:last-child{border-right:0}
+  .stats b{display:block;font-family:var(--display);font-size:30px;font-weight:400;color:var(--forest);line-height:1}
+  .stats span{display:block;margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  figure.diag{margin:34px 0;border:1px solid var(--line);background:#fff;padding:10px}
+  figure.diag img{display:block;width:100%;height:auto;cursor:zoom-in}
+  figure.diag figcaption{margin-top:9px;font-size:12.5px;color:var(--muted)}
+  @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div{border-bottom:1px solid var(--line)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Skip to content</a>
@@ -37,21 +54,116 @@
     <div class="wrap">
       <div class="post-head">
         <a class="back" href="/en/case-studies/">← Case studies</a>
-        <p class="eyebrow">Telecommunications</p>
-        <h1>One event, two hundred and fifty systems.</h1>
-        <p class="standfirst">A telco is not a company with an ERP. It is a set of billing events wearing a company as a costume.</p>
-        <div class="post-meta"><span>Maxwell Morais</span><span>Techmax Soluções</span></div>
+        <p class="eyebrow">Case study · Telecommunications</p>
+        <h1>Replacing SAP without stopping the billing.</h1>
+        <p class="standfirst">
+          A Central American operator changed its core system while two hundred and fifty services kept
+          running against it. Ten years later, the same core still issues ten thousand documents a day.
+        </p>
+        <div class="post-meta"><span>Maxwell Morais</span><span>2014 — 2024</span></div>
       </div>
+
+      <figure class="cs-hero">
+        <img src="/assets/img/cases/telecom-hero.jpg" alt="Interior of a data centre with server racks" width="1600" height="1062" fetchpriority="high" decoding="async">
+        <figcaption>Illustrative image — data centre interior by BalticServers.com, <a href="https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>, CC BY-SA 3.0.</figcaption>
+      </figure>
+
+      <div class="stats">
+        <div><b>10,000</b><span>documents / day</span></div>
+        <div><b>250</b><span>connected services</span></div>
+        <div><b>0</b><span>planned downtime</span></div>
+        <div><b>10 yr</b><span>in production</span></div>
+      </div>
+
       <div class="post-body">
-        <p>A Central American telecommunications operator with a diverse service portfolio and a legacy SAP landscape that had become a constraint rather than a platform.</p>
-        <h2>The problem</h2><p>Billing, provisioning, collections and customer records lived in systems that agreed with each other only after a nightly reconciliation. Every new service meant a new integration and a new month of work.</p><p>Replacing SAP is not a migration; it is a change of nervous system. The risk is not losing data — it is losing the operational continuity while the data moves.</p><h2>What I built</h2><p>The core of the operation on ERPNext: customer records, subscriptions, recurring billing and collections, with the transaction volume handled through batched processing.</p><p>Two hundred and fifty connected services, each with a contract and a failure mode. Where a service is unavailable, the operation degrades with a record instead of stopping.</p><h2>Why it held</h2><p>The integration layer was treated as part of the product, not as glue. Every service has an owner, a retry policy and an alert.</p><p>Ten thousand transactions a day is a volume that punishes shortcuts. The design kept the hot path small and pushed reporting out of it.</p><h2>Outcome</h2><p>SAP replaced, continuous production since 2014, and a decade of service launches on the same foundation — without a single planned downtime for the migration.</p>
+        <h2>The context</h2>
+        <p>
+          A telecommunications operator in Central America ran its business on SAP. Not one module — the whole
+          nervous system: customer records, subscriptions, billing, collections, provisioning. Over the years,
+          each new service added an integration, and each integration added a nightly reconciliation job.
+        </p>
+        <p>
+          By the time the replacement was considered, the problem was not that SAP was bad. The problem was
+          that nobody could answer a simple question — “what does this customer actually owe today?” — without
+          waiting for the reconciliation to finish.
+        </p>
+
+        <h2>The constraint that decided the project</h2>
+        <p>
+          Replacing a core system in a telco is not a migration. It is a change of nervous system. The risk is
+          not losing data; it is losing operational continuity while the data moves. Every hour of downtime is
+          an hour of provisioning stopped, invoices delayed and customers calling.
+        </p>
+        <p>
+          So the target was set before any code: <strong>cutover with no planned downtime</strong>. Not “short
+          downtime”, not “a maintenance window”. The old system had to keep serving until the new one answered
+          the same questions, correctly, under production volume.
+        </p>
+
+        <h2>What was built</h2>
+        <p>
+          The core of the operation moved to ERPNext: customer records, subscriptions, recurring billing and
+          collections. The hot path — the one used ten thousand times a day — was kept small, with reporting
+          pushed out of it.
+        </p>
+        <p>
+          Around that core, two hundred and fifty services. Each one was treated as a product, not as glue:
+          an owner, a retry policy and an alert. Where a service is unavailable, the operation degrades with a
+          record instead of stopping — and the record is what makes the failure visible the next morning.
+        </p>
+
+        <figure class="diag">
+          <img src="/assets/img/cases/telecom-topology.svg" alt="Diagram: one ERPNext core in the centre, surrounded by connected services, processing 10,000 documents a day" width="1240" height="620" loading="lazy" decoding="async">
+          <figcaption>One core, contracted services around it. The integration layer is part of the product, not an afterthought.</figcaption>
+        </figure>
+
+        <h2>How the value shows up</h2>
+        <p>
+          Value in this kind of project is not a percentage. It is a set of properties that stay true over
+          time — and each one has a way of being measured:
+        </p>
+        <ul>
+          <li><strong>Continuity.</strong> The cutover happened with no planned downtime. Measurement: production calendar, not a slide.</li>
+          <li><strong>Throughput.</strong> 10,000 documents a day in steady state — the volume that punishes shortcuts in the design.</li>
+          <li><strong>Integration surface.</strong> 250 services, each with a contract, a retry and an alert. Measurement: the service inventory exists and is maintained.</li>
+          <li><strong>Time to launch a service.</strong> New services on the same foundation, without touching the core. That is the number a telco actually feels.</li>
+        </ul>
+
+        <figure class="diag">
+          <img src="/assets/img/cases/telecom-timeline.svg" alt="Timeline from 2014 to 2024: SAP replaced, 250 services formalised, 10,000 documents per day, ten years in production" width="1240" height="300" loading="lazy" decoding="async">
+          <figcaption>Ten years is the real test: the system survived product launches, regulation changes and volume growth.</figcaption>
+        </figure>
+
+        <h2>What I would do differently</h2>
+        <p>
+          <strong>Start observability earlier.</strong> The first version knew that a service was down; it did
+          not know how long it had been down or what it had processed before failing. That knowledge came later,
+          and it mattered.
+        </p>
+        <p>
+          <strong>Write the reconciliation down from day one.</strong> The rule that decides when two systems
+          agree is a business rule. If it lives in a person's head, the person is the system.
+        </p>
+
+        <h2>What this means for a smaller company</h2>
+        <p>
+          The same design holds at a fraction of the scale — and this is the point. A core that survives a
+          telco does not struggle with a distributor's order volume. What changes is the number of services,
+          not the shape of the architecture.
+        </p>
+
         <div class="post-cta">
           <div>
-            <h2>Same shape of problem?</h2>
-            <p>A 30-minute call to see whether the diagnosis fits, and what the first week would look like.</p>
+            <h2>Replacing a core system with a date already set?</h2>
+            <p>Thirty minutes to look at your integration surface and the cutover order that de-risks it.</p>
           </div>
-          <a class="btn" href="https://wa.me/5511947248832?text=Hi%20Maxwell%2C%20I%20read%20the%20telecommunications%20case%20study." target="_blank" rel="noopener">Book a call</a>
+          <a class="btn" href="https://wa.me/5511947248832?text=Hi%20Maxwell%2C%20I%20read%20the%20telecom%20case%20study%20and%20I%27m%20planning%20a%20core%20replacement." target="_blank" rel="noopener">Book a call</a>
         </div>
+
+        <p class="note-line">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2h7l3 3v9H3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 8h4M6 11h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span>Next: <a href="/en/case-studies/public-sector/">forty thousand users migrated off Microsoft Dynamics NAV</a> · <a href="/en/case-studies/">all case studies</a>.</span>
+        </p>
       </div>
     </div>
   </article>
@@ -69,5 +181,6 @@
   </div>
 </footer>
 <script src="/assets/track.js?v=20261209a" defer></script>
+<script src="/assets/lightbox.js?v=20261209a" defer></script>
 </body>
 </html>

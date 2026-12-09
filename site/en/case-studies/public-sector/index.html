@@ -3,17 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forty thousand users, migrated off Microsoft Dynamics NAV. — Techmax</title>
-<meta name="description" content="A US state correctional industries organization on ERPNext: 40,000 active users, manufacturing, retail and services in one system.">
+<title>Forty thousand users, migrated off Microsoft Dynamics NAV</title>
+<meta name="description" content="A U.S. state correctional industries organization moved 40,000 active users off Microsoft Dynamics NAV to ERPNext — staged by function, not by module.">
 <link rel="canonical" href="https://techmaxsolucoes.com.br/en/case-studies/public-sector/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css?v=20261209a">
 <meta name="umami-website-id" content="__UMAMI_ID__">
 <meta name="umami-src" content="__UMAMI_SRC__">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Forty thousand users, migrated off Microsoft Dynamics NAV.">
+<meta property="og:title" content="Forty thousand users, migrated off Microsoft Dynamics NAV">
 <meta property="og:url" content="https://techmaxsolucoes.com.br/en/case-studies/public-sector/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Forty thousand users, migrated off Microsoft Dynamics NAV.","description":"A US state correctional industries organization on ERPNext: 40,000 active users, manufacturing, retail and services in one system.","author":{"@type":"Person","name":"Maxwell Morais","url":"https://techmaxsolucoes.com.br/"},"publisher":{"@type":"Organization","name":"Techmax Soluções"},"mainEntityOfPage":"https://techmaxsolucoes.com.br/en/case-studies/public-sector/","inLanguage":"en"}</script>
+<meta property="og:image" content="https://techmaxsolucoes.com.br/assets/img/cases/public-sector-hero.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CaseStudy","headline":"Forty thousand users, migrated off Microsoft Dynamics NAV","description":"A U.S. state correctional industries organization moved 40,000 active users to ERPNext, staged by function.","author":{"@type":"Person","name":"Maxwell Morais","url":"https://techmaxsolucoes.com.br/"},"publisher":{"@type":"Organization","name":"Techmax Soluções"},"mainEntityOfPage":"https://techmaxsolucoes.com.br/en/case-studies/public-sector/","inLanguage":"en"}
+</script>
+<style>
+  .cs-hero{margin:30px 0 0;border:1px solid var(--line);background:#fff;padding:10px}
+  .cs-hero img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover}
+  .cs-hero figcaption{margin-top:9px;font-size:11.5px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-top:0;background:var(--paper-soft)}
+  .stats div{padding:18px 20px;border-right:1px solid var(--line)}
+  .stats div:last-child{border-right:0}
+  .stats b{display:block;font-family:var(--display);font-size:30px;font-weight:400;color:var(--forest);line-height:1}
+  .stats span{display:block;margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  figure.diag{margin:34px 0;border:1px solid var(--line);background:#fff;padding:10px}
+  figure.diag img{display:block;width:100%;height:auto;cursor:zoom-in}
+  figure.diag figcaption{margin-top:9px;font-size:12.5px;color:var(--muted)}
+  @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div{border-bottom:1px solid var(--line)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Skip to content</a>
@@ -37,21 +54,110 @@
     <div class="wrap">
       <div class="post-head">
         <a class="back" href="/en/case-studies/">← Case studies</a>
-        <p class="eyebrow">Public sector</p>
-        <h1>Forty thousand users, migrated off Microsoft Dynamics NAV.</h1>
-        <p class="standfirst">Public-sector migrations are judged on the day after cutover. If the floor cannot work, the project failed regardless of the architecture.</p>
-        <div class="post-meta"><span>Maxwell Morais</span><span>Techmax Soluções</span></div>
+        <p class="eyebrow">Case study · Public sector</p>
+        <h1>Forty thousand users, migrated by function, not by module.</h1>
+        <p class="standfirst">
+          A state correctional industries organization moved off Microsoft Dynamics NAV. The hard part was
+          never the data — it was moving forty thousand people who use the system once a month.
+        </p>
+        <div class="post-meta"><span>Maxwell Morais</span><span>2018 — 2024</span></div>
       </div>
+
+      <figure class="cs-hero">
+        <img src="/assets/img/cases/public-sector-hero.jpg" alt="High-bay industrial warehouse with stacked pallets" width="1600" height="1065" fetchpriority="high" decoding="async">
+        <figcaption>Illustrative image — high-bay warehouse by Asurnipal, <a href="https://commons.wikimedia.org/wiki/File:Hohenems-Grass-automatically_high-bay_warehouse-01ASD.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>, CC BY-SA 4.0.</figcaption>
+      </figure>
+
+      <div class="stats">
+        <div><b>40,000</b><span>active users</span></div>
+        <div><b>3</b><span>functions cut over</span></div>
+        <div><b>NAV</b><span>retired</span></div>
+        <div><b>6 yr</b><span>engagement</span></div>
+      </div>
+
       <div class="post-body">
-        <p>A U.S. state correctional industries organization with roughly 40,000 active users, running manufacturing workshops, retail outlets and services for a state agency.</p>
-        <h2>The problem</h2><p>The organization ran on Microsoft Dynamics NAV, with customizations accumulated over years and knowledge concentrated in a few people. Reporting was slow and access control was coarse.</p><p>The user base is the hard part: forty thousand people with different roles, most of them occasional users who cannot absorb training.</p><h2>What I built</h2><p>A migration that preserved working practices while replacing the foundation: roles and permissions modeled per function, custom applications for the workshops and retail points.</p><p>Reporting built on the operational data instead of a nightly extract, so a manager can answer a question in the morning.</p><h2>Why it held</h2><p>The migration was staged by function, not by module. Each workshop cut over with its own validation, and the old system stayed readable until the new one proved itself.</p><p>Public-sector constraints — procurement, audits, accessibility — were treated as requirements from the first design, not as late blockers.</p><h2>Outcome</h2><p>NAV retired, forty thousand users on ERPNext, and a multi-year relationship that kept the same platform in production while the organization changed processes around it.</p>
+        <h2>The context</h2>
+        <p>
+          The organization runs manufacturing workshops, retail outlets and services inside a state agency.
+          Its ERP was Microsoft Dynamics NAV, customised over years, with knowledge concentrated in a handful
+          of people and reporting that could only answer yesterday's questions.
+        </p>
+        <p>
+          Forty thousand active users is not forty thousand power users. Most log in occasionally, for one
+          task, and will never read a manual. A migration that assumes training will fail — because training
+          does not scale to people who use the system once a month.
+        </p>
+
+        <h2>The constraint that decided the design</h2>
+        <p>
+          In the public sector, the project is judged the day after cutover. If the workshop floor cannot
+          record production, the migration failed — regardless of how good the architecture is.
+        </p>
+        <p>
+          Add the environment: procurement rules, audits, accessibility requirements, and a user base that
+          includes people with limited software experience. None of that can be treated as a late blocker.
+        </p>
+
+        <h2>What was built</h2>
+        <p>
+          The migration was staged <strong>by function, not by module</strong>. Workshops first, then retail
+          outlets, then services. Each function cut over with its own validation, and the old system stayed
+          readable until the new one proved itself.
+        </p>
+        <p>
+          Roles and permissions were modelled per function — the workshop floor sees tasks, not billing. Custom
+          applications covered the workshop and point-of-sale flows, and reporting was built on the operational
+          data instead of a nightly extract, so a manager can answer a question in the morning.
+        </p>
+
+        <figure class="diag">
+          <img src="/assets/img/cases/public-migration.svg" alt="Diagram: Microsoft Dynamics NAV replaced by ERPNext in three staged cutovers — workshops, retail points and services — with role-based access for 40,000 users" width="1240" height="560" loading="lazy" decoding="async">
+          <figcaption>Three cutovers, three validations. The legacy system remains readable until the new one proves itself.</figcaption>
+        </figure>
+
+        <h2>How the value shows up</h2>
+        <ul>
+          <li><strong>Functions live, not modules installed.</strong> Workshops, retail and services each validated by the people who use them.</li>
+          <li><strong>Forty thousand users without a training program.</strong> Access modelled per task means the occasional user sees three buttons, not three hundred.</li>
+          <li><strong>NAV retired.</strong> The legacy customisations stopped being a dependency and became a documented migration.</li>
+          <li><strong>Reporting latency.</strong> From a nightly extract to operational data — the question “what happened today?” gets an answer today.</li>
+        </ul>
+
+        <figure class="diag">
+          <img src="/assets/img/cases/public-timeline.svg" alt="Timeline 2018 to 2024: NAV assessed, pilot cutover, full migration, steady state" width="1240" height="300" loading="lazy" decoding="async">
+          <figcaption>Six years, four markers. The pilot cutover is what made the full migration politically possible.</figcaption>
+        </figure>
+
+        <h2>What I would do differently</h2>
+        <p>
+          <strong>Model roles before data.</strong> The permission matrix is the actual specification — it tells
+          you which screens exist and which fields matter. Doing it late means redoing screens.
+        </p>
+        <p>
+          <strong>Audit the data before the cutover, not during it.</strong> Legacy systems accumulate records
+          that nobody will miss. Deciding what not to migrate is a feature, and it needs a decision-maker
+          available early.
+        </p>
+
+        <h2>What this means for a smaller organization</h2>
+        <p>
+          Role-based access sounds bureaucratic until you have a warehouse crew, a sales desk and a finance
+          team on the same system. The pattern scales down: fewer functions, same principle — each role sees
+          the task, not the system.
+        </p>
+
         <div class="post-cta">
           <div>
-            <h2>Same shape of problem?</h2>
-            <p>A 30-minute call to see whether the diagnosis fits, and what the first week would look like.</p>
+            <h2>Moving an operation with many occasional users?</h2>
+            <p>Thirty minutes to map your functions, your roles and the cutover order that keeps the floor working.</p>
           </div>
-          <a class="btn" href="https://wa.me/5511947248832?text=Hi%20Maxwell%2C%20I%20read%20the%20public%20sector%20case%20study." target="_blank" rel="noopener">Book a call</a>
+          <a class="btn" href="https://wa.me/5511947248832?text=Hi%20Maxwell%2C%20I%20read%20the%20public%20sector%20case%20study%20and%20I%27m%20planning%20a%20migration." target="_blank" rel="noopener">Book a call</a>
         </div>
+
+        <p class="note-line">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2h7l3 3v9H3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 8h4M6 11h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span>Next: <a href="/en/case-studies/telecommunications/">replacing SAP without stopping the billing</a> · <a href="/en/case-studies/">all case studies</a>.</span>
+        </p>
       </div>
     </div>
   </article>
@@ -69,5 +175,6 @@
   </div>
 </footer>
 <script src="/assets/track.js?v=20261209a" defer></script>
+<script src="/assets/lightbox.js?v=20261209a" defer></script>
 </body>
 </html>

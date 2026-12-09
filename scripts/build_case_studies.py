@@ -265,16 +265,20 @@ HUB_STYLE = """<style>
   @media(max-width:760px){.cs{grid-template-columns:1fr}.cs-card:nth-child(odd){border-right:0}}
 </style>"""
 
+# Hand-built flagship pages — never overwritten by this generator.
+FLAGSHIP = {"telecommunications", "public-sector"}
+
 
 def hub():
+    ordered = sorted(CASES, key=lambda c: c["slug"] not in FLAGSHIP)
     cards = "\n".join(
-        f"""        <a class="cs-card" href="/en/case-studies/{c['slug']}/">
-          <span class="cs-kicker">{c['eyebrow']}</span>
+        f"""        <a class="cs-card{' flagship' if c['slug'] in FLAGSHIP else ''}" href="/en/case-studies/{c['slug']}/">
+          <span class="cs-kicker">{c['eyebrow']}{' · flagship' if c['slug'] in FLAGSHIP else ''}</span>
           <h3>{c['h1']}</h3>
           <p>{c['standfirst']}</p>
           <span class="cs-more">Read the case →</span>
         </a>"""
-        for c in CASES
+        for c in ordered
     )
     body = f"""<!DOCTYPE html>
 <html lang="en">
@@ -336,6 +340,9 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     hub()
     for c in CASES:
+        if c["slug"] in FLAGSHIP:
+            print("skip (hand-built):", c["slug"])
+            continue
         d = OUT / c["slug"]
         d.mkdir(parents=True, exist_ok=True)
         html = page(
