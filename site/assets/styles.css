@@ -973,6 +973,12 @@ figure img { cursor: zoom-in; }
   .scope { grid-template-columns: 1fr; }
   .card, .card:first-child, .card:last-child { padding: 28px 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .card:last-child { border-bottom: 0; }
+  /* o card destacado vira faixa cheia, como as outras seções */
+  .card.featured {
+    margin-inline: calc(-1 * var(--gut));
+    padding-left: var(--gut);
+    padding-right: var(--gut);
+  }
   .method { grid-template-columns: 1fr 1fr; row-gap: 36px; }
   .step:nth-child(3) { border-left: 0; padding-left: 0; }
   .work { grid-template-columns: 1fr; }
