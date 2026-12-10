@@ -21,7 +21,7 @@
 <text x="284" y="328" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="600" text-anchor="end">Blum</text>
 <text x="62" y="358" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#4d5a52" font-weight="400" text-anchor="start">plinth</text>
 <text x="284" y="358" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="600" text-anchor="end">100 mm</text>
-<text x="62" y="410" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10" fill="#4d5a52" font-weight="400" text-anchor="start">× 3 modules, plus the wall unit</text>
+<text x="62" y="378" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10" fill="#4d5a52" font-weight="400" text-anchor="start">× 3 modules, plus the wall unit</text>
 <rect x="372" y="150" width="268" height="236" rx="2" fill="#ffffff" stroke="#163d32" stroke-width="1.2"/>
 <rect x="373" y="151" width="266" height="30" rx="1" fill="#dde8dc" stroke="#c4cfc2" stroke-width="0"/>
 <text x="386" y="171" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#163d32" font-weight="600" text-anchor="start" letter-spacing="0.12em">BILL OF MATERIALS · ROOM</text>
