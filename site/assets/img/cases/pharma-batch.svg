@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 624" width="1240" height="624" role="img">
+<title>One batch, traced in both directions</title>
+<desc>A manufacturer's lot arrives on an invoice, becomes a released batch, and leaves as five customer shipments. The same record answers which lot a box came from and where every box of that lot is now.</desc>
+<rect width="1240" height="624" fill="#ffffff"/>
+<text x="48" y="44" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#4d5a52" letter-spacing="0.16em" font-weight="600">PHARMA · TRACEABILITY, UP AND DOWN</text>
+<text x="48" y="82" font-family="Georgia, 'Times New Roman', serif" font-size="27" fill="#163d32">One batch, two directions</text>
+<text x="48" y="110" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4d5a52">Upstream is one supplier invoice. Downstream is every customer, quantity and date. A recall is the query that reads both.</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4d5a52"/></marker></defs>
+<text x="48" y="146" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.14em">UPSTREAM</text>
+<rect x="48" y="150" width="268" height="72" rx="2" fill="#ffffff" stroke="#163d32" stroke-width="1.1"/>
+<text x="62" y="172" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#163d32" font-weight="600" text-anchor="start" letter-spacing="0.08em">MANUFACTURER'S LOT</text>
+<text x="62" y="192" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11" fill="#272b28" font-weight="400" text-anchor="start">24J117  ·  expiry 2027-04</text>
+<text x="62" y="208" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10" fill="#4d5a52" font-weight="400" text-anchor="start">12,000 units</text>
+<rect x="48" y="240" width="268" height="72" rx="2" fill="#ffffff" stroke="#163d32" stroke-width="1.1"/>
+<text x="62" y="262" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#163d32" font-weight="600" text-anchor="start" letter-spacing="0.08em">RECEIPT  ·  NF-e 77120</text>
+<text x="62" y="282" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11" fill="#272b28" font-weight="400" text-anchor="start">nLote · qLote · dFab · dVal</text>
+<text x="62" y="298" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10" fill="#4d5a52" font-weight="400" text-anchor="start">batch on the invoice</text>
+<rect x="48" y="330" width="268" height="72" rx="2" fill="#ffffff" stroke="#163d32" stroke-width="1.1"/>
+<text x="62" y="352" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#163d32" font-weight="600" text-anchor="start" letter-spacing="0.08em">QUARANTINE → RELEASE</text>
+<text x="62" y="372" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11" fill="#272b28" font-weight="400" text-anchor="start">QA sign-off, status history</text>
+<text x="62" y="388" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10" fill="#4d5a52" font-weight="400" text-anchor="start">status is data</text>
+<line x1="182" y1="222" x2="182" y2="238" stroke="#4d5a52" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<line x1="182" y1="312" x2="182" y2="328" stroke="#4d5a52" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<rect x="392" y="236" width="268" height="150" rx="2" fill="#163d32" stroke="#163d32" stroke-width="0"/>
+<text x="410" y="266" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#f2e9d5" font-weight="600" text-anchor="start" letter-spacing="0.1em">BATCH 24J117-A</text>
+<text x="410" y="308" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#f2e9d5">12,000</text>
+<text x="410" y="330" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11" fill="#cfe0d8" font-weight="400" text-anchor="start">units received</text>
+<text x="410" y="360" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#8fb3a6" font-weight="600" text-anchor="start">on hand now: 900</text>
+<text x="760" y="146" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.14em">DOWNSTREAM</text>
+<rect x="760" y="158" width="432" height="54" rx="2" fill="#ffffff" stroke="#c4cfc2" stroke-width="1"/>
+<text x="776" y="180" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="500" text-anchor="start">Hospital São Lucas</text>
+<text x="776" y="198" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#4d5a52" font-weight="400" text-anchor="start">NF 88213</text>
+<text x="1176" y="188" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#163d32" font-weight="600" text-anchor="end">3,200</text>
+<line x1="660" y1="300" x2="756" y2="185" stroke="#4d5a52" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<rect x="760" y="224" width="432" height="54" rx="2" fill="#ffffff" stroke="#c4cfc2" stroke-width="1"/>
+<text x="776" y="246" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="500" text-anchor="start">Rede Farma (12 stores)</text>
+<text x="776" y="264" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#4d5a52" font-weight="400" text-anchor="start">NF 88240</text>
+<text x="1176" y="254" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#163d32" font-weight="600" text-anchor="end">4,100</text>
+<line x1="660" y1="300" x2="756" y2="251" stroke="#4d5a52" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<rect x="760" y="290" width="432" height="54" rx="2" fill="#ffffff" stroke="#c4cfc2" stroke-width="1"/>
+<text x="776" y="312" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="500" text-anchor="start">Clínica Vida</text>
+<text x="776" y="330" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#4d5a52" font-weight="400" text-anchor="start">NF 88259</text>
+<text x="1176" y="320" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#163d32" font-weight="600" text-anchor="end">600</text>
+<line x1="660" y1="300" x2="756" y2="317" stroke="#4d5a52" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<rect x="760" y="356" width="432" height="54" rx="2" fill="#ffffff" stroke="#c4cfc2" stroke-width="1"/>
+<text x="776" y="378" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="500" text-anchor="start">Distribuidor Norte</text>
+<text x="776" y="396" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#4d5a52" font-weight="400" text-anchor="start">NF 88271</text>
+<text x="1176" y="386" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#163d32" font-weight="600" text-anchor="end">2,900</text>
+<line x1="660" y1="300" x2="756" y2="383" stroke="#4d5a52" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<line x1="48" y1="470" x2="1192" y2="470" stroke="#c4cfc2" stroke-width="1"/>
+<text x="48" y="496" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.1em">THE RECONCILIATION THE AUDITOR ASKS FOR — EVERY UNIT, OR AN INVESTIGATION</text>
+<text x="48" y="528" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.08em">received</text>
+<text x="48" y="558" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#163d32">12,000</text>
+<text x="238" y="528" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.08em">shipped</text>
+<text x="238" y="558" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#163d32">10,800</text>
+<text x="428" y="528" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.08em">returned</text>
+<text x="428" y="558" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#163d32">240</text>
+<text x="618" y="528" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.08em">destroyed</text>
+<text x="618" y="558" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#163d32">60</text>
+<text x="808" y="528" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.08em">on hand</text>
+<text x="808" y="558" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#163d32">900</text>
+<text x="998" y="528" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.08em">unexplained</text>
+<text x="998" y="558" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#163d32">0</text>
+<text x="48" y="604" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10" fill="#4d5a52" font-weight="400" text-anchor="start">Quantities are illustrative. The rule is not: a distribution map must name each recipient and quantity (RDC 430/2020, art. 30; RDC 625/2022, art. 10).</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 560" width="1240" height="560" role="img">
+<title>The 48-hour recall drill</title>
+<desc>A complaint arrives, the batch is blocked, every downstream shipment is located, and the distribution map reaches ANVISA within 48 hours; monitoring reports follow every 30 days.</desc>
+<rect width="1240" height="560" fill="#ffffff"/>
+<text x="48" y="44" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#4d5a52" letter-spacing="0.16em" font-weight="600">PHARMA · THE TEST AN AUDITOR RUNS</text>
+<text x="48" y="82" font-family="Georgia, 'Times New Roman', serif" font-size="27" fill="#163d32">The drill is a deadline, not a project</text>
+<text x="48" y="110" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4d5a52">RDC 625/2022 gives the distributor 48 hours to say where a batch went. The system either answers or the company misses.</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4d5a52"/></marker></defs>
+<line x1="80" y1="300" x2="1160" y2="300" stroke="#c4cfc2" stroke-width="2"/>
+<circle cx="120" cy="300" r="7" fill="#163d32"/>
+<circle cx="120" cy="300" r="13" fill="none" stroke="#dde8dc" stroke-width="3"/>
+<line x1="120" y1="287" x2="120" y2="254" stroke="#c4cfc2" stroke-width="1"/>
+<text x="120" y="240" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#4d5a52" font-weight="600" text-anchor="middle" letter-spacing="0.1em">t + 0</text>
+<text x="120" y="260" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#163d32" font-weight="600" text-anchor="middle">the complaint</text>
+<text x="120" y="276" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#4d5a52" font-weight="400" text-anchor="middle">a batch is named</text>
+<circle cx="340" cy="300" r="7" fill="#163d32"/>
+<circle cx="340" cy="300" r="13" fill="none" stroke="#dde8dc" stroke-width="3"/>
+<line x1="340" y1="287" x2="340" y2="254" stroke="#c4cfc2" stroke-width="1"/>
+<text x="340" y="240" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#4d5a52" font-weight="600" text-anchor="middle" letter-spacing="0.1em">t + 2 h</text>
+<text x="340" y="260" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#163d32" font-weight="600" text-anchor="middle">block the batch</text>
+<text x="340" y="276" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#4d5a52" font-weight="400" text-anchor="middle">status change, signed</text>
+<circle cx="560" cy="300" r="7" fill="#163d32"/>
+<circle cx="560" cy="300" r="13" fill="none" stroke="#dde8dc" stroke-width="3"/>
+<line x1="560" y1="313" x2="560" y2="346" stroke="#c4cfc2" stroke-width="1"/>
+<text x="560" y="362" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#4d5a52" font-weight="600" text-anchor="middle" letter-spacing="0.1em">t + 24 h</text>
+<text x="560" y="382" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#163d32" font-weight="600" text-anchor="middle">locate every unit</text>
+<text x="560" y="398" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#4d5a52" font-weight="400" text-anchor="middle">500 invoices · 60 customers</text>
+<circle cx="780" cy="300" r="7" fill="#163d32"/>
+<circle cx="780" cy="300" r="13" fill="none" stroke="#dde8dc" stroke-width="3"/>
+<line x1="780" y1="313" x2="780" y2="346" stroke="#c4cfc2" stroke-width="1"/>
+<text x="780" y="362" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#4d5a52" font-weight="600" text-anchor="middle" letter-spacing="0.1em">t + 48 h</text>
+<text x="780" y="382" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#163d32" font-weight="600" text-anchor="middle">map to ANVISA</text>
+<text x="780" y="398" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#4d5a52" font-weight="400" text-anchor="middle">RDC 625/2022, art. 10</text>
+<circle cx="1000" cy="300" r="7" fill="#163d32"/>
+<circle cx="1000" cy="300" r="13" fill="none" stroke="#dde8dc" stroke-width="3"/>
+<line x1="1000" y1="287" x2="1000" y2="254" stroke="#c4cfc2" stroke-width="1"/>
+<text x="1000" y="240" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#4d5a52" font-weight="600" text-anchor="middle" letter-spacing="0.1em">day 30</text>
+<text x="1000" y="260" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#163d32" font-weight="600" text-anchor="middle">monitoring report</text>
+<text x="1000" y="276" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#4d5a52" font-weight="400" text-anchor="middle">then every 30 days</text>
+<rect x="80" y="430" width="520" height="82" rx="2" fill="#f8f2e5" stroke="#c4cfc2" stroke-width="1"/>
+<text x="96" y="452" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.1em">WHAT THE RULE GIVES YOU</text>
+<text x="96" y="474" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#272b28" font-weight="400" text-anchor="start">48 h to send the map · 30-day reports · 60 days (class I)</text>
+<text x="96" y="494" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#272b28" font-weight="400" text-anchor="start">or 120 days (class II) for the conclusive report.</text>
+<rect x="624" y="430" width="568" height="82" rx="2" fill="#ffffff" stroke="#163d32" stroke-width="1.1"/>
+<text x="640" y="452" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.5" fill="#163d32" font-weight="600" text-anchor="start" letter-spacing="0.1em">WHAT THE SYSTEM GIVES YOU</text>
+<text x="640" y="474" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#272b28" font-weight="400" text-anchor="start">One query per batch: every invoice, customer and quantity,</text>
+<text x="640" y="494" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#272b28" font-weight="400" text-anchor="start">with the fiscal document as the evidence of custody.</text>
+<text x="48" y="540" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10" fill="#4d5a52" font-weight="400" text-anchor="start">The annual reconciliation simulation is itself a requirement (RDC 430/2020, art. 30, §2º): distributed units against units located at customers.</text>
+</svg>

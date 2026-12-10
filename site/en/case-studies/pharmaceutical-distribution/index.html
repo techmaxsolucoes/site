@@ -3,21 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When the batch is the document. — Techmax</title>
-<meta name="description" content="Pharmaceutical distribution on ERPNext: batch and expiry control, traceability, returns and pricing across a regulated supply chain.">
+<title>When the batch is the document — pharmaceutical distribution on ERPNext</title>
+<meta name="description" content="A Brazilian pharmaceutical distributor on ERPNext: how the system was validated against ANVISA's rules, and how a batch is traced up to its supplier and down to every customer in 48 hours.">
 <link rel="canonical" href="https://techmaxsolucoes.com.br/en/case-studies/pharmaceutical-distribution/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css?v=20261209b">
 <meta name="umami-website-id" content="__UMAMI_ID__">
 <meta name="umami-src" content="__UMAMI_SRC__">
 <meta property="og:type" content="article">
-<meta property="og:title" content="When the batch is the document.">
+<meta property="og:title" content="When the batch is the document">
+<meta property="og:description" content="Validation is not certification, and traceability is not a report. A Brazilian pharma distributor on ERPNext, and the two problems that could not be delegated.">
 <meta property="og:url" content="https://techmaxsolucoes.com.br/en/case-studies/pharmaceutical-distribution/">
 <meta property="og:image" content="https://techmaxsolucoes.com.br/assets/img/og-cases.jpg?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"When the batch is the document.","description":"Pharmaceutical distribution on ERPNext: batch and expiry control, traceability, returns and pricing across a regulated supply chain.","author":{"@type":"Person","name":"Maxwell Morais","url":"https://techmaxsolucoes.com.br/"},"publisher":{"@type":"Organization","name":"Techmax Soluções"},"mainEntityOfPage":"https://techmaxsolucoes.com.br/en/case-studies/pharmaceutical-distribution/","inLanguage":"en"}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CaseStudy","headline":"When the batch is the document","description":"A Brazilian pharmaceutical distributor on ERPNext: validation against ANVISA's rules, and batch-level traceability in both directions.","author":{"@type":"Person","name":"Maxwell Morais","url":"https://techmaxsolucoes.com.br/"},"publisher":{"@type":"Organization","name":"Techmax Soluções"},"mainEntityOfPage":"https://techmaxsolucoes.com.br/en/case-studies/pharmaceutical-distribution/","inLanguage":"en","datePublished":"2026-12-09","dateModified":"2026-12-09"}
+</script>
+<style>
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--paper-soft);margin:34px 0 8px}
+  .stats div{padding:18px 20px;border-right:1px solid var(--line)}
+  .stats div:last-child{border-right:0}
+  .stats b{display:block;font-family:var(--display);font-size:30px;font-weight:400;color:var(--forest);line-height:1}
+  .stats span{display:block;margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  figure.diag{margin:34px 0;border:1px solid var(--line);background:#fff;padding:10px}
+  figure.diag img{display:block;width:100%;height:auto;cursor:zoom-in}
+  figure.diag figcaption{margin-top:9px;font-size:12.5px;color:var(--muted)}
+  .lead-fig{margin-top:30px}
+  @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div{border-bottom:1px solid var(--line)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Skip to content</a>
@@ -41,21 +56,225 @@
     <div class="wrap">
       <div class="post-head">
         <a class="back" href="/en/case-studies/">← Case studies</a>
-        <p class="eyebrow">Pharmaceutical distribution</p>
+        <p class="eyebrow">Case study · Pharmaceutical distribution</p>
         <h1>When the batch is the document.</h1>
-        <p class="standfirst">In pharma distribution, the item is not the product. The batch is. Everything else — price, availability, return, credit — hangs off it.</p>
-        <div class="post-meta"><span>Maxwell Morais</span><span>Techmax Soluções</span></div>
+        <p class="standfirst">
+          A Brazilian distributor of thousands of SKUs, selling to pharmacies, clinics and hospitals,
+          ran this system for three years. Two things could not be delegated to a spreadsheet: proving
+          to ANVISA that the software was fit for regulated use, and finding every box of a batch in
+          both directions.
+        </p>
+        <div class="post-meta"><span>Maxwell Morais</span><span>3 years in production</span></div>
       </div>
+
       <div class="post-body">
-        <p>A pharmaceutical distributor operating across the Andean region, handling thousands of SKUs and a regulated customer base of pharmacies, clinics and hospitals.</p>
-        <h2>The problem</h2><p>Generic inventory tracks quantity per item. A distributor needs quantity per batch, with expiry, supplier, invoice reference and a chain of custody that survives an audit.</p><p>Returns make it harder: a returned box must go back to the exact batch, be re-inspected, and either re-enter stock or be destroyed with a record. Without that, the balance is a number nobody trusts.</p><h2>What I built</h2><p>Batch and expiry as first-class fields on every movement, not as a note. Pricing tiers per customer segment, with the negotiated price stored where the transaction reads it.</p><p>Returns modeled as a flow of their own: inspection, disposition and a document trail that links the return to the original supply.</p><h2>Why it held</h2><p>The model followed the regulation instead of the invoice. Once batch, expiry and custody exist as data, the reports required by regulators are a query — not a project.</p><p>The engagement was eventually discontinued for business reasons on the client side. The learning did not leave: regulated flows are the same shape in biotech, calibration and food.</p><h2>Outcome</h2><p>The distributor ran its core operations on the system for three years, with auditable batch-level traceability — and the pattern carried into later life-sciences work.</p>
+
+        <p>
+          In pharma distribution the item is not the product. The batch is. Price, availability,
+          return, credit and recall all hang off it, and the regulator's questions are batch questions.
+          That was the easy half of the thesis. The hard half was proving the software could be trusted
+          with it, and then proving it again every time somebody wanted to upgrade.
+        </p>
+
+        <div class="stats">
+          <div><b>0</b><span>Anvisa certificates issued for software</span></div>
+          <div><b>48 h</b><span>to answer a recall with a distribution map</span></div>
+          <div><b>5 yrs</b><span>minimum retention of GxP records</span></div>
+          <div><b>40–120</b><span>invoices an auditor can pick for one drill</span></div>
+        </div>
+
+        <h2>First: the word is not certification</h2>
+        <p>
+          Clients ask for "ANVISA certification" of the software. It does not exist. Anvisa certifies
+          establishments and production lines — the CBPF — and licenses establishments through AFE and
+          AE. Neither says anything about a particular ERP. What the regulation demands is a
+          <strong>validated state</strong>: documented, risk-based evidence that a system is fit for its
+          intended use.
+        </p>
+        <p>
+          For a distributor the binding sentence is one line of RDC 430/2020, art. 40: computerised
+          equipment and systems must be qualified and validated before use, and after any change
+          considered significant. Notice what it is not: it is not a submission, not a stamp, not a
+          certificate to hang on the wall. It is a file you have to be able to defend in an inspection.
+        </p>
+        <p>
+          The method we followed was Anvisa's <em>Guia de Validação de Sistemas Computadorizados</em>.
+          One honest footnote for anyone reading in 2026: Anvisa has since said that guide is no longer
+          valid, and the current references are Guia nº 33/2020 and IN nº 134/2022. The document chain
+          below survives the change, because it is not a checklist — it is an argument.
+        </p>
+
+        <figure class="diag">
+          <img src="/assets/img/cases/pharma-validation.svg" alt="Diagram: eight-stage validation chain for an ERP — user requirements, validation plan, risk analysis, specifications, installation and operational and performance qualification, traceability matrix, final report, then operation with change control — over the text of RDC 430/2020 article 40." width="1240" height="620" fetchpriority="high" decoding="async">
+          <figcaption>
+            Validation is a chain of documents that point at each other, from a numbered requirement
+            to a signed test. The regulation supplies the obligation; the chain supplies the proof.
+          </figcaption>
+        </figure>
+
+        <h2>What the auditor actually opens</h2>
+        <p>
+          Not the source code. The chain. Every requirement in the specification carries a
+          classification — regulatory, important, or merely informational — and only the regulatory
+          ones carry the full validation burden. That classification is not a formality: it is what
+          keeps a project of this size affordable. Without it, every report layout and every colour
+          preference becomes a test case, and the validation never ends.
+        </p>
+        <p>
+          The risk analysis has its own arithmetic, and it is worth understanding because it decides
+          where the money goes: <strong>risk class</strong> is severity multiplied by probability;
+          <strong>priority</strong> is that class multiplied again by detectability. A function that
+          silently ships the wrong batch is severe, probable and hard to detect. A function that
+          formats a report badly is none of those. The first gets a protocol; the second gets a note.
+        </p>
+        <p>
+          Then the qualifications — installation, operation, performance — each a protocol with
+          numbered steps, an executor, a checker and a conclusion. Then the traceability matrix, which
+          is the document that earns its keep: every regulatory requirement must name the test that
+          proves it. If a requirement has no test, the matrix shows the hole. Then the final report,
+          and a release signed by the process owner, the system owner and quality.
+        </p>
+
+        <h2>"Revalidation" is the wrong word</h2>
+        <p>
+          This is the part that decides whether a validated system survives contact with reality. The
+          guide is explicit: for systems, the term revalidation does not apply. There is a validated
+          state, and it is maintained by change control and periodic review.
+        </p>
+        <p>
+          Which means every upgrade is a governed event. Impact assessment, decision on which
+          requirements are touched, re-test of the affected protocols, evidence filed, state restored.
+          In practice that is where validated ERPs die: not at go-live, but at the third minor upgrade,
+          when someone patches a server on a Friday and nobody re-runs the affected test. The system
+          still works; the validated state no longer does.
+        </p>
+
+        <h2>Second: up and down</h2>
+        <p>
+          Traceability in the pharmaceutical sense is two queries, not one report. <strong>Up</strong>:
+          given a box, which batch, which supplier, which invoice, which receipt. <strong>Down</strong>:
+          given a batch, every customer, every quantity, every invoice and every date.
+        </p>
+        <p>
+          In Brazil the invoice is the batch-carrying document. RDC 430/2020, art. 60 requires issued
+          invoices to state batch numbers and origin data, and the fiscal layout has a place for it:
+          the <em>rastreabilidade de produto</em> group carries batch, quantity, manufacture date and
+          expiry on the NF-e. That matters for design — the traceability chain is not a parallel
+          database maintained by hand, it is a projection of fiscal documents plus warehouse
+          movements. If those two disagree, the recall answer is wrong.
+        </p>
+
+        <figure class="diag">
+          <img src="/assets/img/cases/pharma-batch.svg" alt="Diagram: a manufacturer's lot arrives on an invoice, passes quarantine and quality release, becomes a released batch of 12,000 units, and ships to four customers with invoice numbers, alongside a reconciliation of received, shipped, returned, destroyed, on-hand and unexplained quantities." width="1240" height="624" loading="lazy" decoding="async">
+          <figcaption>
+            One batch, two directions. The same record answers which supplier sent a box and where
+            every box of that lot went — and the quantities have to reconcile to zero.
+          </figcaption>
+        </figure>
+
+        <p>
+          One nuance that surprises people who assume Europe's model: Brazilian law moved to
+          unit-level serialisation and then moved back. The unique medicine identifier of RDC
+          157/2017 — GTIN plus serial — was revoked in 2024, after Lei 14.338/2022 replaced the
+          serialisation requirement with a distribution map per batch. What the law requires today is
+          batch-level, and it is stated in the statute itself: the registration holder must be able to
+          produce a map with the quantities distributed per batch and the recipients of each shipment.
+        </p>
+
+        <h2>The 48-hour drill</h2>
+        <p>
+          RDC 625/2022 sorts recalls into three classes by risk, and then starts a clock. The holder
+          notifies Anvisa immediately and files a form within 48 hours. The distributor, on receiving
+          that communication, has 48 hours to send back the distribution map: quantities acquired,
+          quantities still in stock, quantities distributed per recipient, and the invoice numbers.
+          Monitoring reports follow every 30 days; the conclusive report comes within 60 days for class
+          I and 120 for class II.
+        </p>
+        <p>
+          A distributor that cannot produce that map from the system is producing it from memory, from
+          the commercial team's WhatsApp, and from a spreadsheet assembled overnight. The annual
+          reconciliation simulation that RDC 430/2020 requires is precisely a rehearsal of that
+          failure: one batch, every unit accounted for, or a documented investigation for the ones that
+          are not.
+        </p>
+
+        <figure class="diag">
+          <img src="/assets/img/cases/pharma-drill.svg" alt="Timeline of a recall drill: the complaint at hour zero, the batch blocked at hour two, every unit located by hour 24, the distribution map sent to ANVISA within 48 hours, monitoring reports every 30 days." width="1240" height="560" loading="lazy" decoding="async">
+          <figcaption>
+            The drill is a deadline, not a project. The 48 hours are spent locating units, not writing
+            the report — which is only true if the report is a query.
+          </figcaption>
+        </figure>
+
+        <h2>Where the model leaks</h2>
+        <p>
+          Two places, and both are worth designing for from the first day. <strong>Fractionation</strong>
+          creates new internal batches: a box opened into unit doses is a new lot with its own record,
+          and the chain has to join it back to the original. <strong>Returns</strong> are a separate
+          fiscal document, not a reversal, so the down-chain cannot be rebuilt from sales invoices
+          alone — it needs the warehouse movements too.
+        </p>
+        <p>
+          And then the connection that makes the two halves of this page one problem: a distributor may
+          replace physical quarantine with an electronic one, but only if the system holding that
+          status is qualified. Traceability is not a feature you buy. It is a claim you are allowed to
+          make about the software because somebody validated it.
+        </p>
+
+        <h2>Data integrity is the small print</h2>
+        <p>
+          The audit trail, in the old guide's words, records date, time, user, field changed, original
+          value, new value and the access point. The current rule is risk-gated rather than absolute:
+          the trail must be considered according to risk, the reason for changing regulated data must
+          be documented, and the trail must be reviewable in a readable form. No Anvisa text says who
+          may switch a trail off. The operable answer is "nobody, and only through a validated change",
+          which is good practice — the kind of thing that is obvious until an inspection asks.
+        </p>
+        <p>
+          Backups belong here too, for the same reason: a backup that has never been restored is a
+          rumour. The restore has to be tested, the test has to be recorded, and the record has to say
+          what was restored and what was lost.
+        </p>
+
+        <h2>Why it held</h2>
+        <p>
+          The model followed the regulation instead of the invoice. Once batch, expiry and custody
+          exist as data — with status as a history, not a field somebody overwrites — the reports the
+          regulator asks for become queries. The system did not need to know what a recall is. It
+          needed to know what a batch is, and to be able to say where each one went.
+        </p>
+        <p>
+          The engagement was eventually discontinued for business reasons on the client side. The
+          learning did not leave: regulated flows are the same shape in biotech, calibration and food —
+          a record that must survive an inspection, a state that must be proven and maintained.
+        </p>
+
+        <h2>What I would do differently</h2>
+        <p>
+          <strong>Write the traceability matrix first.</strong> We wrote it after the specifications,
+          which is the natural order and the wrong one. The matrix is the document that forces every
+          requirement to name its test; starting from it would have removed a quarter of the
+          requirements that later turned out to be decoration.
+        </p>
+        <p>
+          <strong>Keep the change-control register in the system.</strong> It lived in a document,
+          which meant the validated state and the running system were maintained by two different
+          processes. They should be the same process, or a Friday patch eventually becomes the reason
+          an inspection fails.
+        </p>
+
         <div class="post-cta">
           <div>
-            <h2>Same shape of problem?</h2>
-            <p>A 30-minute call to see whether the diagnosis fits, and what the first week would look like.</p>
+            <h2>Validating a system, or being asked to prove one?</h2>
+            <p>Thirty minutes on what your inspection file has to contain, and where the software stops helping.</p>
           </div>
-          <a class="btn" href="https://wa.me/5511947248832?text=Hi%20Maxwell%2C%20I%20read%20the%20pharmaceutical%20distribution%20case%20study." target="_blank" rel="noopener">Book a call</a>
+          <a class="btn" href="https://wa.me/5511947248832?text=Hi%20Maxwell%2C%20I%20read%20the%20pharmaceutical%20case%20study%20and%20I%20need%20help%20with%20validation%20or%20traceability." target="_blank" rel="noopener">Book a call</a>
         </div>
+
+        <p class="note-line">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2h7l3 3v9H3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 8h4M6 11h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span>Next: <a href="/en/case-studies/life-sciences/">serialized, exported, regulated — and still one database</a> · <a href="/en/case-studies/">all case studies</a>.</span>
+        </p>
       </div>
     </div>
   </article>
@@ -73,5 +292,6 @@
   </div>
 </footer>
 <script src="/assets/track.js?v=20261209b" defer></script>
+<script src="/assets/lightbox.js?v=20261209b" defer></script>
 </body>
 </html>
