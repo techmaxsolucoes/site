@@ -3,6 +3,11 @@ deliverables/
 tools/
 work/
 .li-profile/
+
+# case-study working notes (client names, unpublished numbers) — never published
+research/
+docs/furniture-*.md
+
 docker/.env
 __pycache__/
 *.pyc

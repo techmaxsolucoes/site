@@ -3,21 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Made-to-order, at scale, without a per-order spreadsheet. — Techmax</title>
-<meta name="description" content="How ERPNext was shaped for made-to-order furniture manufacturing: configurable production, CAD-linked items and multi-site stock.">
+<title>Made-to-order furniture at scale, without a spreadsheet per order — Techmax</title>
+<meta name="description" content="A Brazilian fitted-furniture group ran ERPNext from 2011 to 2019: parameter sets instead of item masters, Promob and Corte Certo at the edges, and a cut list the ERP could defend.">
 <link rel="canonical" href="https://techmaxsolucoes.com.br/en/case-studies/furniture-manufacturing/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css?v=20261209b">
 <meta name="umami-website-id" content="__UMAMI_ID__">
 <meta name="umami-src" content="__UMAMI_SRC__">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Made-to-order, at scale, without a per-order spreadsheet.">
+<meta property="og:title" content="Made-to-order furniture at scale, without a spreadsheet per order">
+<meta property="og:description" content="Every order is a project, every project is a bill of materials, and every bill of materials is a cutting plan. A Brazilian fitted-furniture group on ERPNext, 2011–2019.">
 <meta property="og:url" content="https://techmaxsolucoes.com.br/en/case-studies/furniture-manufacturing/">
 <meta property="og:image" content="https://techmaxsolucoes.com.br/assets/img/og-cases.jpg?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Made-to-order, at scale, without a per-order spreadsheet.","description":"How ERPNext was shaped for made-to-order furniture manufacturing: configurable production, CAD-linked items and multi-site stock.","author":{"@type":"Person","name":"Maxwell Morais","url":"https://techmaxsolucoes.com.br/"},"publisher":{"@type":"Organization","name":"Techmax Soluções"},"mainEntityOfPage":"https://techmaxsolucoes.com.br/en/case-studies/furniture-manufacturing/","inLanguage":"en"}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CaseStudy","headline":"Made-to-order furniture at scale, without a spreadsheet per order","description":"A Brazilian fitted-furniture group ran ERPNext from 2011 to 2019: parameter sets instead of item masters, Promob and Corte Certo at the edges, and a cut list the ERP could defend.","author":{"@type":"Person","name":"Maxwell Morais","url":"https://techmaxsolucoes.com.br/"},"publisher":{"@type":"Organization","name":"Techmax Soluções"},"mainEntityOfPage":"https://techmaxsolucoes.com.br/en/case-studies/furniture-manufacturing/","inLanguage":"en","datePublished":"2026-12-09","dateModified":"2026-12-09"}
+</script>
+<style>
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--paper-soft);margin:34px 0 8px}
+  .stats div{padding:18px 20px;border-right:1px solid var(--line)}
+  .stats div:last-child{border-right:0}
+  .stats b{display:block;font-family:var(--display);font-size:30px;font-weight:400;color:var(--forest);line-height:1}
+  .stats span{display:block;margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  figure.diag{margin:34px 0;border:1px solid var(--line);background:#fff;padding:10px}
+  figure.diag img{display:block;width:100%;height:auto;cursor:zoom-in}
+  figure.diag figcaption{margin-top:9px;font-size:12.5px;color:var(--muted)}
+  .lead-fig{margin-top:30px}
+  .lead-fig figcaption{max-width:760px}
+  @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div{border-bottom:1px solid var(--line)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Skip to content</a>
@@ -41,21 +57,251 @@
     <div class="wrap">
       <div class="post-head">
         <a class="back" href="/en/case-studies/">← Case studies</a>
-        <p class="eyebrow">Furniture & millwork</p>
+        <p class="eyebrow">Case study · Furniture &amp; millwork</p>
         <h1>Made-to-order, at scale, without a per-order spreadsheet.</h1>
-        <p class="standfirst">Furniture is the hardest erp problem you can mask as a simple business: every order is a project, every project is a BOM, and the customer changes their mind halfway through.</p>
-        <div class="post-meta"><span>Maxwell Morais</span><span>Techmax Soluções</span></div>
+        <p class="standfirst">
+          A Brazilian group sold, cut, edged and installed fitted furniture under a national brand:
+          several sites, a dealer network, and one order that was never identical to the last.
+          ERPNext ran that operation from 2011 to 2019.
+        </p>
+        <div class="post-meta"><span>Maxwell Morais</span><span>2011 — 2019</span></div>
       </div>
+
       <div class="post-body">
-        <p>A Brazilian furniture group with roughly R$ 50 million in annual revenue, several production sites and a dealer network. The engagement began in 2011, when ERPNext had no Brazilian localization at all.</p>
-        <h2>The problem</h2><p>Off-the-shelf ERPs treat a sales order as a list of catalog items with a price. In made-to-order furniture, the order is a specification: dimensions, finishes, hardware, delivery constraints. The catalog item is only the starting point.</p><p>The workaround is familiar — a spreadsheet per order, a folder per customer, and a production team that decodes the spreadsheet every morning. It holds at ten orders a week and collapses at forty.</p><h2>What I built</h2><p>Production modeled as configurable rather than fixed: each order generates its own bill of materials from a parameter set, and the factory floor sees a work order, not a document.</p><p>Items linked to the CAD output, so the drawing, the BOM and the invoice describe the same object. Stock split across plants with transfer rules, so availability is answered by the system rather than by a phone call.</p><h2>Why it held</h2><p>The system did not try to be clever about furniture. It gave the operator a place to express each decision — dimension, finish, hardware — and kept the consequences consistent downstream.</p><p>The same pattern later supported a luxury furniture e-commerce operation in New York and a Canadian millwork manufacturer integrating toward Industry 4.0. Different countries, same shape of problem.</p><h2>Outcome</h2><p>The platform ran continuously for over a decade, across production, stock, invoicing and the dealer channel — the first Brazilian ERPNext deployment, back when that meant writing the localization rather than configuring it.</p>
+
+        <figure class="diag lead-fig">
+          <img src="/assets/img/cases/furniture-spec-chain.svg" alt="Diagram: a wardrobe specification with width, height, depth, finish, hardware and plinth becomes a bill of materials of 14 panels, 5 shelves, 2 doors, 4 drawer boxes, 96 pieces of hardware and 42 metres of edgeband, which becomes a cut list of 6 sheets and 120 parts." width="1240" height="470" fetchpriority="high" decoding="async">
+          <figcaption>
+            Six decisions produce one object. The catalogue item is where the order starts, not
+            what the factory builds.
+          </figcaption>
+        </figure>
+
+        <p>
+          The group was a third-party seller for one of the large Brazilian fitted-furniture brands
+          — <em>móveis planejados</em>: furniture drawn for one room, cut from panels, installed to
+          the millimetre. It did not only sell. It bought board, cut it, edgebanded it, drilled it,
+          packed it and sent fitters to apartments across several sites, with a dealer network in
+          front of it and roughly R$ 50 million a year behind it.
+        </p>
+
+        <div class="stats">
+          <div><b>R$ 13.8 bn</b><span>Brazilian planned-furniture market, 2024</span></div>
+          <div><b>17.5%</b><span>of sector value, from 8.8% of units</span></div>
+          <div><b>80%</b><span>of incoming BOMs contain errors</span></div>
+          <div><b>2100 mm</b><span>the door that decides the module</span></div>
+        </div>
+
+        <h2>The problem was never the catalogue</h2>
+        <p>
+          Off-the-shelf ERPs model a sale as a list of catalogue items with a price. Fitted furniture
+          sells a specification: width, height, depth, finish, hardware, plinth, which side the
+          drawers go. Two orders from the same showroom share a family resemblance and not a single
+          part number.
+        </p>
+        <p>
+          The workaround is always the same. A spreadsheet per order, a folder per customer, and a
+          production team that decodes the spreadsheet every morning. It survives ten orders a week.
+          At forty it becomes the constraint, and the errors stop being clerical: a panel is cut to
+          last week's measurement, a hardware kit arrives without the hinges, and the fitter discovers
+          it on the fourth floor with the client watching.
+        </p>
+
+        <h2>Two furniture industries, one unit of account</h2>
+        <p>
+          Brazil industrialised the panel; Italy industrialised the design. The difference is not
+          quality, it is where the risk sits, and an ERP inherits that choice.
+        </p>
+        <p>
+          Around Monza and Como, some 1,206 furniture firms — 72% of them artisan workshops — sell to
+          a global market of named designers, veneers and high-gloss lacquer, with roughly €2.3 billion
+          of furniture turnover in the province. Nobody there owns the whole process. Cutting,
+          veneering, lacquering, metal and upholstery are separate firms, <em>in conto terzi</em>, and
+          the final firm coordinates them. The system has to survive a subcontractor who returns a
+          batch late and a finish that cannot be repaired, only redone.
+        </p>
+        <p>
+          In Brazil the same cabinet is melamine-faced MDP, 18 mm, 2750 × 1850 mm sheets, and it is
+          sold by the square metre of frontal projection — a number an architect can compare across
+          three suppliers in an afternoon. About 1,900 firms share R$ 13.8 billion, and the average
+          producer turns over a fraction of what this group did. The risk sits in the channel and in
+          the assembly, not in the lacquer.
+        </p>
+
+        <figure class="diag">
+          <img src="/assets/img/cases/furniture-cultures.svg" alt="Comparison table of three furniture industries across sheet format, panel, sales unit, specifier, assembly and dominant risk: Brazil 2750 by 1850 mm and square metre of frontal area, Italy 2800 by 2070 mm and piece-by-piece manufacture, North America 2440 by 1220 mm and linear foot." width="1240" height="486" loading="lazy" decoding="async">
+          <figcaption>
+            The sheet format and the sales unit are decided before anyone draws a panel. Everything
+            downstream — the optimiser, the price table, the crate — is a consequence.
+          </figcaption>
+        </figure>
+
+        <h2>The sheet is the unit of cost</h2>
+        <p>
+          A panel costs the same whether it becomes a shelf or an offcut. On a 2750 × 1850 mm sheet,
+          18 mm MDP weighs about 68 kg and carries every part of one room; the saw removes 3 to 4 mm
+          between parts, and the plan has to be executable by a beam saw, which can only cut straight
+          through. So the cutting plan is not a packing puzzle, it is a tree: the sheet becomes
+          levels, levels become strips, strips become parts.
+        </p>
+        <p>
+          Two constraints turn a good plan into a mediocre one. <strong>Grain</strong>: a visible
+          panel cannot be rotated to fit, so the optimiser loses its cheapest move. <strong>Offcuts</strong>:
+          the strip left at the end of a row is worth money only if somebody records its dimensions
+          and its finish, and remembers it three weeks later when a small part is due. Most shops
+          remember nothing, and the strip becomes waste with a receipt.
+        </p>
+
+        <figure class="diag">
+          <img src="/assets/img/cases/furniture-sheet.svg" alt="Diagram of one 2750 by 1850 millimetre sheet holding 24 parts of a bedroom order, with a bar showing 4.49 of 5.09 square metres becoming furniture, plus saw kerf, factory trim, a reusable offcut strip and scrap." width="1240" height="760" loading="lazy" decoding="async">
+          <figcaption>
+            One sheet of a bedroom order, accounted for: 88% furniture, 1.4% saw kerf, 1.8% factory
+            trim, and the rest in a strip that is only reusable if the system knows it exists.
+          </figcaption>
+        </figure>
+
+        <h2>The bill of materials is not the cut list</h2>
+        <p>
+          This is where furniture stops resembling manufacturing and starts resembling a translation
+          problem. The commercial document speaks in finished square metres. The saw needs a cut size:
+          a 600 mm door is cut at 596 mm, because 2 mm of edgebanding will be glued to each of its
+          four edges. The CNC needs a drilling map: a 35 mm hinge cup at 22.5 mm from the end, system
+          holes on a 32 mm pitch, 37 mm back from the front edge. The invoice bills the finished size
+          again.
+        </p>
+        <p>
+          Five numbers for one object, and if any two of them disagree the factory does not slow
+          down — it produces the wrong thing faster. Industry surveys put the share of incoming
+          bills of materials that contain errors at about 80%. In a make-to-order shop that is not
+          a data-quality metric; it is the rejection rate of the product.
+        </p>
+
+        <figure class="diag">
+          <img src="/assets/img/cases/furniture-cutlist.svg" alt="A wardrobe door annotated with finished size 600 by 2590 millimetres, cut size 596 by 2586 after edgebanding, vertical grain, four edge codes, and four hinge cups drilled at 35 millimetres." width="1240" height="580" loading="lazy" decoding="async">
+          <figcaption>
+            One panel, five numbers: finished, cut, grain, edges, drilling. The same part is described
+            differently by the salesperson, the saw and the CNC.
+          </figcaption>
+        </figure>
+
+        <p>
+          The group's stack split the work along that seam. <strong>Promob</strong> held the design:
+          the 3D room, the modules, the finishes, and the first explosion into parts.
+          <strong>Corte Certo</strong> optimised the sheets: what goes where, in which order, with
+          which kerf. <strong>ERPNext</strong> held the order, the bill of materials, the stock and
+          the invoice.
+        </p>
+        <p>
+          The interesting engineering was in the middle. The BOM was not a list of parts typed once
+          per order; it was generated from the parameter set, with the rules of the trade — banding
+          allowance per edge, grain lock per material, hardware per module type — expressed as data.
+          That is the whole design: the system stores the <em>rules</em>, and the parts are a query.
+          It is also why the same pattern later held for a luxury furniture e-commerce operation in
+          New York and for a Canadian millwork manufacturer moving toward Industry 4.0. Different
+          sheet formats, different words, same shape.
+        </p>
+
+        <h2>Several sites, one availability</h2>
+        <p>
+          Stock in this business exists at two levels: sheets, which are fungible by finish and
+          thickness, and kits, which belong to exactly one order and one address. The group ran
+          several sites, so "do we have it?" was never a single answer. It was a question about
+          which warehouse held the board, which held the kit, what was already reserved by a work
+          order, and whether the transfer could arrive before the fitter did.
+        </p>
+        <p>
+          The system's job was to make that one answer instead of three phone calls. Transfers between
+          plants, reservations against orders, and a dealer channel that saw prices and availability
+          — the parts of the operation that had previously lived in the heads of the people who
+          answered the phone.
+        </p>
+
+        <h2>The crate and the building</h2>
+        <p>
+          Delivery is where a furniture company discovers that its product is a 2.6 metre object
+          designed in a 2750 mm sheet. The sheet is a factory format. It has nothing to do with the
+          door of an apartment, the car of a lift — typically 1400 × 1500 × 2200 mm — or the turn of
+          a staircase.
+        </p>
+        <p>
+          A wardrobe that does not fit the lift arrives as two modules and a seam, or as panels
+          carried up by two men. That decision changes the bill of materials, the price and the
+          number of parts that can be cut wrong, and it is taken by the salesperson in a showroom
+          three hundred kilometres away. This is the argument for packing density: flat-packed
+          furniture fits roughly 2.7 times more units in a container and is damaged at 1–2% in
+          transit, against 5–8% assembled. The crate is not logistics; it is design.
+        </p>
+
+        <figure class="diag">
+          <img src="/assets/img/cases/furniture-crate.svg" alt="A chain from a 2750 by 1850 sheet to a crate, a lift car of 1400 by 1500 by 2200 millimetres and a door of 800 by 2100 millimetres, with a bar chart showing the door height binding before the sheet length." width="1240" height="570" loading="lazy" decoding="async">
+          <figcaption>
+            The 2750 mm sheet is the first constraint, not the last. A 2100 mm door binds before
+            the saw does, which is why a 2600 mm wardrobe is designed as two modules.
+          </figcaption>
+        </figure>
+
+        <h2>Assembly is where the BOM is audited</h2>
+        <p>
+          A fitter assembles a module in fifteen to forty-five minutes; a wardrobe takes two people
+          two to three hours. The work is not hard. It is unforgiving: a missing hinge, a panel
+          drilled on the wrong face, a door cut to last week's measurement, and the job becomes a
+          second visit, a second freight, and a slot in a schedule that had no room for it.
+        </p>
+        <p>
+          Furniture returns run at 15–22%, against 8–12% for retail generally, and reverse logistics
+          costs more than forward freight — 140 to 180% of it. In a fitted operation the numbers are
+          better than that, because the fitter is the seller's employee and the error is caught on
+          site. But the economics are the same: the last hundred metres of the supply chain are where
+          a data error becomes a customer.
+        </p>
+
+        <h2>Why it held</h2>
+        <p>
+          The system did not try to be clever about furniture. It gave the operator a place to
+          express each decision — dimension, finish, hardware, site — and then kept the consequences
+          consistent from the quote to the invoice. The catalogue was a template. The order was the
+          truth. Everything else, including the cutting plan, was downstream of the order and had to
+          be recomputable from it.
+        </p>
+        <p>
+          That is also why the platform survived eight years of product changes, plant changes and a
+          dealer channel that kept inventing new ways to sell the same cabinet. None of those changes
+          required changing the model of the business, because the model of the business was already
+          "a specification with consequences".
+        </p>
+        <p>
+          It was, as far as the record goes, the first Brazilian deployment of ERPNext — in 2011,
+          when Brazilian ERPNext meant writing the fiscal localisation rather than configuring it.
+          That is a fact about the calendar, not a boast: the hard part was never the software's
+          age. It was that nobody had yet written down what a furniture order is.
+        </p>
+
+        <h2>What I would do differently</h2>
+        <p>
+          <strong>Own the cut list.</strong> Leaving the cutting plan in a separate optimiser was
+          right for 2011 — Corte Certo did the job better than anything I could have written then —
+          but the order and the plan drifted apart at exactly the moment they mattered. The plan
+          should be a projection of the order, with its own version, not a file that leaves the
+          building.
+        </p>
+        <p>
+          <strong>Record the offcut.</strong> Every sheet produces a remnant worth money, and we
+          treated them as waste. A table of dimensions, finish and location would have paid for
+          itself in a quarter.
+        </p>
+
         <div class="post-cta">
           <div>
-            <h2>Same shape of problem?</h2>
-            <p>A 30-minute call to see whether the diagnosis fits, and what the first week would look like.</p>
+            <h2>Running a make-to-order shop?</h2>
+            <p>Thirty minutes on where your order, your bill of materials and your cutting plan stop agreeing.</p>
           </div>
-          <a class="btn" href="https://wa.me/5511947248832?text=Hi%20Maxwell%2C%20I%20read%20the%20furniture%20manufacturing%20case%20study." target="_blank" rel="noopener">Book a call</a>
+          <a class="btn" href="https://wa.me/5511947248832?text=Hi%20Maxwell%2C%20I%20read%20the%20furniture%20case%20study%20and%20I%20run%20a%20make-to-order%20operation." target="_blank" rel="noopener">Book a call</a>
         </div>
+
+        <p class="note-line">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2h7l3 3v9H3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 8h4M6 11h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span>Next: <a href="/en/case-studies/public-sector/">forty thousand users migrated off Microsoft Dynamics NAV</a> · <a href="/en/case-studies/">all case studies</a>.</span>
+        </p>
       </div>
     </div>
   </article>
@@ -73,5 +319,6 @@
   </div>
 </footer>
 <script src="/assets/track.js?v=20261209b" defer></script>
+<script src="/assets/lightbox.js?v=20261209b" defer></script>
 </body>
 </html>

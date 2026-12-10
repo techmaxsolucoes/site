@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 486" width="1240" height="486" role="img">
+<title>Three factories, one problem</title>
+<desc>A comparison of Brazilian planned furniture, the Italian Brianza design system and North American architectural millwork across sheet format, panel, pricing unit, specifier, assembly and dominant risk.</desc>
+<rect width="1240" height="486" fill="#ffffff"/>
+<text x="48" y="44" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#4d5a52" letter-spacing="0.16em" font-weight="600">FURNITURE · THREE INDUSTRIAL ANSWERS</text>
+<text x="48" y="82" font-family="Georgia, 'Times New Roman', serif" font-size="27" fill="#163d32">The same cabinet, three factories</text>
+<text x="48" y="110" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#4d5a52">One product, three ways to make and sell it. The sheet format and the sales unit are set before anyone draws a panel.</text>
+<rect x="210" y="138" width="322" height="316" rx="2" fill="#f8f2e5" stroke="#c4cfc2" stroke-width="1"/>
+<rect x="211" y="139" width="320" height="34" rx="1" fill="#163d32" stroke="#163d32" stroke-width="0"/>
+<text x="224" y="161" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#f2e9d5" font-weight="600" text-anchor="start" letter-spacing="0.12em">BRAZIL</text>
+<text x="224" y="190" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#163d32" font-weight="500" text-anchor="start">móveis planejados</text>
+<rect x="548" y="138" width="322" height="316" rx="2" fill="#f8f2e5" stroke="#c4cfc2" stroke-width="1"/>
+<rect x="549" y="139" width="320" height="34" rx="1" fill="#6b4f2a" stroke="#6b4f2a" stroke-width="0"/>
+<text x="562" y="161" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#f2e9d5" font-weight="600" text-anchor="start" letter-spacing="0.12em">ITALY</text>
+<text x="562" y="190" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b4f2a" font-weight="500" text-anchor="start">Brianza design system</text>
+<rect x="886" y="138" width="322" height="316" rx="2" fill="#f8f2e5" stroke="#c4cfc2" stroke-width="1"/>
+<rect x="887" y="139" width="320" height="34" rx="1" fill="#3f5366" stroke="#3f5366" stroke-width="0"/>
+<text x="900" y="161" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#f2e9d5" font-weight="600" text-anchor="start" letter-spacing="0.12em">NORTH AMERICA</text>
+<text x="900" y="190" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#3f5366" font-weight="500" text-anchor="start">architectural millwork</text>
+<text x="48" y="222" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.1em">sheet</text>
+<text x="224" y="222" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">2750 × 1850 mm</text>
+<text x="562" y="222" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">2800 × 2070 mm</text>
+<text x="900" y="222" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">2440 × 1220 mm</text>
+<line x1="48" y1="236" x2="1192" y2="236" stroke="#e6e9e1" stroke-width="1"/>
+<text x="48" y="260" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.1em">panel</text>
+<text x="224" y="260" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">melamine MDP, 18 mm</text>
+<text x="562" y="260" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">veneer and lacquer, 18 mm</text>
+<text x="900" y="260" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">particleboard, 3/4 in</text>
+<line x1="48" y1="274" x2="1192" y2="274" stroke="#e6e9e1" stroke-width="1"/>
+<text x="48" y="298" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.1em">sold by</text>
+<text x="224" y="298" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">m² of frontal area</text>
+<text x="562" y="298" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">the piece, su misura</text>
+<text x="900" y="298" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">linear foot, project</text>
+<line x1="48" y1="312" x2="1192" y2="312" stroke="#e6e9e1" stroke-width="1"/>
+<text x="48" y="336" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.1em">specified by</text>
+<text x="224" y="336" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">dealer and designer</text>
+<text x="562" y="336" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">named designer, then</text>
+<text x="900" y="336" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">architect of record</text>
+<line x1="48" y1="350" x2="1192" y2="350" stroke="#e6e9e1" stroke-width="1"/>
+<text x="48" y="374" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.1em">assembled by</text>
+<text x="224" y="374" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">the seller's own fitters</text>
+<text x="562" y="374" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">white-glove fitters, terzisti</text>
+<text x="900" y="374" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">the installing contractor</text>
+<line x1="48" y1="388" x2="1192" y2="388" stroke="#e6e9e1" stroke-width="1"/>
+<text x="48" y="412" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#4d5a52" font-weight="600" text-anchor="start" letter-spacing="0.1em">what kills you</text>
+<text x="224" y="412" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">channel, then assembly</text>
+<text x="562" y="412" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">finish, then subcontractor</text>
+<text x="900" y="412" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#272b28" font-weight="400" text-anchor="start">tolerance, then building</text>
+<text x="48" y="464" font-family="Inter, Helvetica, Arial, sans-serif" font-size="10.5" fill="#4d5a52" font-weight="400" text-anchor="start">Sheet and panel data: Arauco, Kronospan, Masisa. 32 mm system: 5 mm holes, 32 mm pitch. Pricing units: IEMI (BR), FederlegnoArredo (IT), AWI (US).</text>
+</svg>
